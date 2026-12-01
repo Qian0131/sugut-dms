@@ -10,7 +10,7 @@
    ===================================================================== */
 
 // ================= config & constants =================
-const APP_VERSION = 'v3.107.0';   // v3.107.0 - Oct · the programme and the main dashboard: TAKE FROM THE STORE on the crew card, the grafts warning when issuing (P1a), AMBIL BAHAN asks before a second draw (P2a), THIS WEEK above MONTH (P5a), 'short' opens the buy line (P6a); four numbers under NEEDS YOU by phase (D1a), quiet crew by person (D2a), the shed line at harvest only (D3a), the store line for the plan's 30 days (D4a)   // v3.106.0 - Oct · the five rooms: TODAY · FARM · HARVEST & SALES · THE STORE · MONEY & REPORTS, Admin small; one NEEDS YOU list; EXEC SUMMARY, COMPARE, the MONEY fold-outs and FARM TODAY taken away (H1a H2a H3a R4a)   // v3.105.0 - Oct · one rule for each figure: a correction counts on the day the fruit fell (R1a), season = the season-open date, one material price from the opening count (R2a), dumped fruit apart from given free (R3a), one owed balance, kg sold (weighed) vs kg est.   // v3.104.0 - Oct · fix 5 of the speed review: one sync at a time, one more after it, one pull at a time (F1a F2a F3a)   // v3.103.0 - Oct · rain keyed late: a morning the crew was never told to water is not "watering not reported" (L1a L2a)   // v3.102.0 - Oct · fix 4 of the speed review: wait the right time for Google (W1a W2a W3a W4a)   // v3.101.0 - Oct · fix 1 of the speed review: 'Google is busy' as data, a yellow box, one try by itself (B1a B2a B3a)   // v3.100.0 - Oct · Fert 3 added to the plan (S3K, 23 Oct): Yara Mila 12-11-18 750 g + Polysulphate 500 g per tree, potassium to harden layer 1; the grafts skip it. Owner, 19 Oct: 'Help me to add in . I will issue later'. database.js PLAN_2627 only.   // v3.99.0 - THE YOUNG PROGRAMME (the Young Programme sample of 18 Oct 2026; the Owner: 'YP5 . follow the rules of irrigation untill the polybag is off . other ok'). 41 young rounds (YOUNG_PLAN, database.js) read through pqPlan(): The Programme ▸ 🌱 YOUNG (never on MONTH), group 'young' (Okt · Muda 1), named trees x.ygT, lots share the store by those trees, a leaf spray dosed per 20 L knapsack (tanks = knapsacks, ppKs: only the words change). The crew ticks every tree (TICK rows, iss = the set) and answers the insect question (ROW chk YTP -> NEEDS YOU, ✓ SEEN = FIX PSEEN). H2 and PB1 carry ng:1; with PBZ and after, the crew card says LANGKAU the grafts. The polybags follow the watering call until the bag is off. No new kind, no Apps Script step. // v3.98.0 - TREE STAGES (the Tree Stages sample, approved 17 Oct 2026 'All three, as suggested'). One register by stage: NEW PLANTING (the 16 of 14-15 Oct, YOUNG_TREES in database.js, apart from TREE_MASTER: tagged B-067-26..C-044-26, written B-067..C-044), GRAFTED (the nine of 19 Sep), YOUNG, FRUITING. Trees ▸ STAGES: counts, NEEDS YOU, the map, one card a tree with his steps (TOOK / FAILED / NOT SURE from 8 weeks, half cut, cut-through 2 weeks later, cut-back rounds 1-3 when he sees it, MOVE TO YOUNG; DEAD / REPLANTED keeps the number). The check 🌱 Young trees and grafts (YT1) is issued and walked like the census. A cut he issues is on the crew's list. Rows: FIX chk STG, ROW chk YT1 and YTC - no new kind, no Apps Script step. tcIsGraft: a graft he gives up (KEEP) is fruiting again. // v3.97.0 - TWO LEAF LAYERS (17 Oct 2026, the Owner: 'to be safe we have to at least have 2 layers', programme review P1a-P7a 'All three, as suggested'). database.js: five rounds for leaf layer 2 (L2P 16 Nov, S2N 18 Nov - the last nitrogen, L2G 30 Nov, PDW 8 Dec, H2 21 Dec), PB1 to 4 Jan, PBZ planned 14 Jan 2027 (PP_PBZ_PLAN) and every round, job and water stage after it 65 days later with pbz:1; DR6 S17 PD4 W3 and the jobs CO and PR2 fell into Sep 2027 and left this season. app.js: ppPbzShift/ppPbzRow move the pbz:1 rows with the real PBZ day (read from PROGRAMS, not ppSets - no loop); the Gate window is open to 28 Feb (PZ_PLAN_LAST) and its texts say so. Sets already issued never move. Nothing synced changes shape; no Apps Script step. // v3.96.0 - THE GRAFT LIST CORRECTED (17 Oct 2026, the Owner: '9 trees in the note', 'ok proceed'). GRAFT_TREES is now B-031, B-032, B-033, B-034, B-039, B-041, B-053, B-056, B-064 (grafted 19 Sep). A-013, A-023, A-034, A-036, A-061 and B-001 were never grafted: they are ordinary trees again for PBZ, the flush gate, the bud census and the maps. database.js only; nothing synced changes; no Apps Script step.
+const APP_VERSION = 'v3.110.0';   // v3.110.0 - 1 Dec 2026 · the yield audit is cut off at the season: only sales days of the open season are audited (the Owner: 'Fruit season already end sometime. The yield audit need to cut off. Drop the yield warning at the dashboard'). Days of a closed season are no longer flagged anywhere (Admin badge, NEEDS YOU, the audit's red strip); the audit page says how many closed-season days it left out. Nothing stored changes. Before: v3.108.0 - Oct · the store check: the Owner asks from a set, the crew answer on KERJA, the Purchaser counts, NEEDS YOU follows it (S1a-S4a; first use: Fert 3 and the 9 grafts)   // v3.107.0   // v3.107.0 - Oct · the programme and the main dashboard: TAKE FROM THE STORE on the crew card, the grafts warning when issuing (P1a), AMBIL BAHAN asks before a second draw (P2a), THIS WEEK above MONTH (P5a), 'short' opens the buy line (P6a); four numbers under NEEDS YOU by phase (D1a), quiet crew by person (D2a), the shed line at harvest only (D3a), the store line for the plan's 30 days (D4a)   // v3.106.0 - Oct · the five rooms: TODAY · FARM · HARVEST & SALES · THE STORE · MONEY & REPORTS, Admin small; one NEEDS YOU list; EXEC SUMMARY, COMPARE, the MONEY fold-outs and FARM TODAY taken away (H1a H2a H3a R4a)   // v3.105.0 - Oct · one rule for each figure: a correction counts on the day the fruit fell (R1a), season = the season-open date, one material price from the opening count (R2a), dumped fruit apart from given free (R3a), one owed balance, kg sold (weighed) vs kg est.   // v3.104.0 - Oct · fix 5 of the speed review: one sync at a time, one more after it, one pull at a time (F1a F2a F3a)   // v3.103.0 - Oct · rain keyed late: a morning the crew was never told to water is not "watering not reported" (L1a L2a)   // v3.102.0 - Oct · fix 4 of the speed review: wait the right time for Google (W1a W2a W3a W4a)   // v3.101.0 - Oct · fix 1 of the speed review: 'Google is busy' as data, a yellow box, one try by itself (B1a B2a B3a)   // v3.100.0 - Oct · Fert 3 added to the plan (S3K, 23 Oct): Yara Mila 12-11-18 750 g + Polysulphate 500 g per tree, potassium to harden layer 1; the grafts skip it. Owner, 19 Oct: 'Help me to add in . I will issue later'. database.js PLAN_2627 only.   // v3.99.0 - THE YOUNG PROGRAMME (the Young Programme sample of 18 Oct 2026; the Owner: 'YP5 . follow the rules of irrigation untill the polybag is off . other ok'). 41 young rounds (YOUNG_PLAN, database.js) read through pqPlan(): The Programme ▸ 🌱 YOUNG (never on MONTH), group 'young' (Okt · Muda 1), named trees x.ygT, lots share the store by those trees, a leaf spray dosed per 20 L knapsack (tanks = knapsacks, ppKs: only the words change). The crew ticks every tree (TICK rows, iss = the set) and answers the insect question (ROW chk YTP -> NEEDS YOU, ✓ SEEN = FIX PSEEN). H2 and PB1 carry ng:1; with PBZ and after, the crew card says LANGKAU the grafts. The polybags follow the watering call until the bag is off. No new kind, no Apps Script step. // v3.98.0 - TREE STAGES (the Tree Stages sample, approved 17 Oct 2026 'All three, as suggested'). One register by stage: NEW PLANTING (the 16 of 14-15 Oct, YOUNG_TREES in database.js, apart from TREE_MASTER: tagged B-067-26..C-044-26, written B-067..C-044), GRAFTED (the nine of 19 Sep), YOUNG, FRUITING. Trees ▸ STAGES: counts, NEEDS YOU, the map, one card a tree with his steps (TOOK / FAILED / NOT SURE from 8 weeks, half cut, cut-through 2 weeks later, cut-back rounds 1-3 when he sees it, MOVE TO YOUNG; DEAD / REPLANTED keeps the number). The check 🌱 Young trees and grafts (YT1) is issued and walked like the census. A cut he issues is on the crew's list. Rows: FIX chk STG, ROW chk YT1 and YTC - no new kind, no Apps Script step. tcIsGraft: a graft he gives up (KEEP) is fruiting again. // v3.97.0 - TWO LEAF LAYERS (17 Oct 2026, the Owner: 'to be safe we have to at least have 2 layers', programme review P1a-P7a 'All three, as suggested'). database.js: five rounds for leaf layer 2 (L2P 16 Nov, S2N 18 Nov - the last nitrogen, L2G 30 Nov, PDW 8 Dec, H2 21 Dec), PB1 to 4 Jan, PBZ planned 14 Jan 2027 (PP_PBZ_PLAN) and every round, job and water stage after it 65 days later with pbz:1; DR6 S17 PD4 W3 and the jobs CO and PR2 fell into Sep 2027 and left this season. app.js: ppPbzShift/ppPbzRow move the pbz:1 rows with the real PBZ day (read from PROGRAMS, not ppSets - no loop); the Gate window is open to 28 Feb (PZ_PLAN_LAST) and its texts say so. Sets already issued never move. Nothing synced changes shape; no Apps Script step. // v3.96.0 - THE GRAFT LIST CORRECTED (17 Oct 2026, the Owner: '9 trees in the note', 'ok proceed'). GRAFT_TREES is now B-031, B-032, B-033, B-034, B-039, B-041, B-053, B-056, B-064 (grafted 19 Sep). A-013, A-023, A-034, A-036, A-061 and B-001 were never grafted: they are ordinary trees again for PBZ, the flush gate, the bud census and the maps. database.js only; nothing synced changes; no Apps Script step.
 // v3.95.0 - SET UP THIS PHONE (16 Oct 2026, sample "ok" = S1a-S4a). A new phone gets its Sync URL BEFORE anyone logs in: the login pad shows SET UP THIS PHONE while the phone has no Sync URL (a set-up phone keeps the pad, with a small link to set it up again); phone name + Sync URL with a PASTE button; the address is checked (the app link and a cut-off address are refused in plain words) and the Sheet is asked for the staff list, so the staff member's own key works the first time, without the Worker 1 sample key. The logged-in setup (EDIT) gets the same check (an empty box stays allowed for a practice phone). A reply that is not data says 'Wrong Sync URL' with FIX THE SYNC URL on the Sync screen, not the browser's words. An iPhone not opened from the Home Screen is shown once how to add it. App files only; database.js unchanged; no Apps Script. Before: v3.94.0 - THE SHED COUNT (11 Oct 2026, sample 2 "ok" = S1a-S5a, on the Owner's 21 Aug decisions). Harvest > THE SHED gets COUNT THE SHED (the field crew, the Gate, the Owner): count first, one number per clone, then the record; a shortfall is written off as a loss at the shed (oldest fruit first, valued for the Owner at the clone's usual weight x the day's rate); more than the record is only flagged. KIRA STOR on the crew's KERJA list while fruit stands; Command says when last night went uncounted, and what a count found. Fruit older than 3 days is marked OLD. Stored on the ration road the Sheet already takes (reason COUNT): app files only, no Apps Script. Before: v3.93.0 - KG PER FRUIT AT THE SCALE (11 Oct 2026, sample "ok" = K1a-K5a). Each basket's average fruit is checked against its grade on the weigh step: a basket that does not fit STOPS, with COUNT AGAIN, CHANGE TO GRADE x, or THE COUNT IS RIGHT (two taps, the basket is marked with the name); heavier than the grade stops too; under 0.6 kg or over 4 kg a fruit is refused (count again). The bands are the farm's own (MK A >= 1.5, B 1.2-1.5, C < 1.2). A kept basket shows on the invoice, on the Gate's verify card and on Command. The check rides inside the load's lines: app files only, no Apps Script. Before: v3.92.0 - OWED TO THE FARM, the receivable door (11 Oct 2026, sample "ok" = C1a-C8a). Each credit merchant has a credit line the Owner sets (RETAILERS CreditLineRM): inside it the Gate releases a load ON ACCOUNT with no key; past it, the Owner's 6-digit key as before. RECEIVE PAYMENT keys the money in (CREDIT_TOPUP with pay_how CASH/BANK/CHQ and pay_ref), with its WhatsApp receipt and the new balance; the Owner cancels a wrong one with a counter-row (pay_how CANCEL, pay_of). Payments pay the oldest invoice first: the statement (TOTAL NOW PAYABLE), the days of the oldest unpaid invoice, red after 14 days. MONEY opens with OWED TO THE FARM; Command has one line. Balances are this season's (opening keyed on the merchant: owed or paid ahead). Needs Apps Script v3.92.0. Before: v3.91.0 - THE BUD CENSUS, CE2 (11 Oct 2026). A tree check like CE1: the crew taps MANY · A FEW · LEAF FLUSH · NOTHING on each tree (grafts left out); each lot is due 35 days after its own PBZ. Trees ▸ BUDS: per lot what was found, the % fruiting against 80 % (amber) and 50 % (red, a warning only), CONFIRM each lot, a map to switch any tree between FRUITING and NO FRUIT, and a second look (CE2B) 14 days later on the leaf-flush and nothing trees. From the first flowering set every round is for a group: flower, bloom, fruit and harvest rounds for the fruiting trees, trunk Aliette, weeding and after-harvest rounds for all; tanks and per-tree amounts follow the confirmed lots (TO BUY, the issue screen, the store draw), and the crew's card lists the trees to SKIP with a map. Stored on rows the Sheet already takes (ISS ROW FIX STOP on TREE_CHECKS) and one PROGRAMS record; NO Apps Script change. Before: v3.90.0 - LABOUR PAY, EACH PERSON HIS WAY (11 Oct 2026). RECORD ▸ WORKERS gives each name its pay: full-time (RM a month + RM a day, first and last day), day only (RM a day) or supervisor (keys the reports, not ticked, not in the durian labour); one oil-palm RM a man-day for people keyed as a number. A named person's day counts once a calendar day; the allowance is a fixed line for the month. A set's TANDA SIAP ticks the names. RECORD ▸ PAY lists the month, one line a person; MONEY, Labour & the rate and Command use the same pay from season 2026/27 (the months before keep the old RM an hour); the Gate sees the total. App files only. Before: v3.89.0 - THE HOSE MAP (11 Oct 2026). Trees ▸ FOLLOW-UP ▸ HOSE draws each lot with a tree off the hose on the Sugut Farm Map, like the shade map: blue on the hose, red no hose, yellow the crew says the water reaches, purple ring a graft; dashed lines suggest new hose, run by run with metres (the shortest joins from the trees on the hose, straight tree to tree); tap a tree for the nearest one with hose, tap a run to see it alone; ⬇ SAVE MAP PICTURE (phone: share sheet; laptop: a file). The crew's HO1 card has the same map in Bahasa: tap a red tree to tick it. Nothing new is stored; app files only. Before: v3.88.0 - THE CANKER PHOTO AND THE ALIETTE MIX (11 Oct 2026). A 📷 PHOTO button on each saved tree of a canker round and on each round of a tree card; the photo opens with ⬇ SAVE PHOTO (a phone: the share sheet; a laptop: a file), and SAVE ALL the photos of a round (a phone: the share sheet; a laptop: one .zip). The Aliette is counted by the mix MADE: no litres on each tree; the crew keys the litres of mix on TANDA SIAP and the store takes 25 g a litre; 1 L brushes about 5 trees, so a new round plans 5 g a tree. App files only. Before: v3.87.0 - THE EMPTY DOSE BOX AND A JOB'S PLAN (10 Oct 2026). A product the Owner ADDS to a mix comes in with an empty dose box: the app never guesses a dose, and nothing goes out while an added product has none ("Type the dose of …, or take it out with ✕."); SWAP is as before. A planned job gets CHANGE THE PLAN · DO NOT ISSUE YET: the days, the people, the days of work (man-days = people × days) and what is counted; a new first day in another month moves it to that month; PUT THE WORKBOOK'S PLAN BACK in two taps. App files only, no script change. Before: v3.86.0 - TREE FOLLOW-UP (8 Oct 2026): canker until cured, oil-palm shade, the hose. Trees ▸ FOLLOW-UP (a fifth tab) lists the canker trees (census, and any he adds), the rounds of Aliette 25 g in 1 L (a set of the Programme for the named trees: the crew saves each tree - scraped, brushed, how it looks, the litres, a photo - and the store takes 25 g a litre), due on day 7 and late after day 10; a tree the crew calls DRY waits for his CURED. The shaded trees on the Sugut Farm Map with the oil palms near them, his decision per tree (trim, fell, leave, not palm) and a shade job with the tree list; the sunlight is asked again after the work. HO1 gets the census trees off the hose as a tick list; his CONFIRM is the hose word of v3.85.0. Six more row kinds on the tree road (CKR CKD SHD SHT SHL HOT): the Apps Script must be v3.86.0. Before: v3.85.0 - GATE 1 AND THE PBZ TICK LIST (8 Oct 2026). No fixed date: Trees ▸ GATE 1 reads the Owner's three conditions for each lot - two new layers of leaf, counted from the Friday walks; the second layer hard and mature; a dry spell on the farm gauge (under 1 mm a day; 7 days can start, 10 best) - proposes, and HE presses PASS, NOT YET or GATE 2. PBZ is issued only for lots he passed; the crew ticks each tree on the PBZ set and reports a lot done only when every tree is ticked or marked NOT SPRAYED; the wash-off card names the trees and can spray only those again; once a lot is done the 7-day water HOLD is offered and the crew is asked about the leaf every day for 7 days. Four new row kinds on the tree road: the Apps Script goes to v3.85.0. // v3.84.0 - THE TREE CHECK, FIVE FIXES found while the SOP was written (6 Oct 2026): 'cannot check this tree' takes TWO taps and says the keyed answers will be dropped; the lot page NAMES the trees that could not be checked, to tap and put right; the flush % of a lot only PARTLY WALKED is grey and striped, never green; the four SIGNS (canker, borer, dieback, standing water) are compared on a reference tree, on the staff phone and on the Owner's page; EVERY way out of a half-keyed tree warns once (Home, Sync, the tabs at the top). App files only; database.js unchanged; nothing that is synced changes. // v3.83.0 - THE PROGRAMME, CHOSEN HIS WAY: ＋ ADD A PRODUCT is a picker (by name or ingredient, by type); SWAP on every product (same ingredient, similar, the rest of its type); a set starts from the plan, this season, last season or ★ MINE (a mix saved under his own name); USE ANOTHER MIX on a planned round; what a set is for, its stage and a line for the crew on the issue screen; CHANGE THE PLAN of a planned round without issuing it; one ＋ NEW button at the top of the month (leaf spray, drench, fertiliser, job), and a new job on one screen. App files only; database.js unchanged. // v3.82.0 - ONE WORK LIST: the jobs with no material from the workbook on the month page, issued like sets (October · Job 3); the crew has ONE tile, KERJA, with every set, job and tree check on one list and one TANDA SIAP form (day, lot, lot finished?, count, names + a number, hours); undo the same day with a reason; RECORD is the work record (by day, by job with plan against done, workers), with a day rate and a rate of its own per job, by day or by piece. Taken out: the crew's Program tile, the general-task box, ASSIGN WORK and the Owner's Daily Ops tile. App files only. // v3.81.0 - RAIN ON THE SPRAY CARD: the farm gauge on every leaf spray, a warning when rain is keyed for today, "finished morning / afternoon" on TANDA SIAP, and POSSIBLE WASH-OFF to the Owner (spray again as Set 2b, or no need). App files only. // v3.80.0 - USE THE OLD STOCK FIRST: under a product that is short, the issue screen shows the store cards with the same or a similar ingredient; the To Buy list says what the shelf holds. App files only. // v3.79.1 - THE FRIDAY FLUSH HAS FIVE ANSWERS (the Owner's leaf cycle, 5 Oct 2026: new shoot, long tail, leaf spacing, mature). App files only. // v3.79.0 - THE TREE SURVEY, WITH THE GUIDE FOR THE GROUND STAFF. The Owner, 4 Oct 2026: 'the census sheet no yet done' ... 'census will be done by the ground staff, but guided need to show them'. One screen per tree: the health census (leaf colour, canopy, sunlight, does the hose reach, and canker / borer / dieback / standing water tapped only when seen) and the Friday flush check (one tap a tree). A check reaches the crew only when the Owner ISSUES it: lots and day; the flush returns every 7 days until he stops it. The crew find it in their Program tile and on the home screen; before the first check each staff member does the practice (10 cards, then 5 pictures, 4 right). Every question has a '?' with a drawing; NOT SURE and a photo send the question to the Owner. The Owner has a new tile, Trees: SURVEY (by lot, sick, no hose, NOT SURE answers, PBZ yes / no proposed with the nine grafts locked to NO), FLUSH (% hardened by lot against the 80 % line) and ISSUE & WALK (issue, stop, practice record, his reference trees, his own walk). The rows are an append-only log on their OWN road: payload key `treechecks`, tab TREE_CHECKS, a row cursor on the way down, so the Apps Script must be v3.79.0. They are kept in the kv store (one entry per row), so the IndexedDB version does not move.
 // v3.78.0 - THE WATERING CALL. The Owner, 3 Oct 2026: 'weather key in by ground staff. i need the dry alert (no rain) for staff to on irrigation and wet alert for no irrigation.' He approved the sample with every number as suggested. Each morning, once yesterday's gauge is keyed, the crew's home screen says SIRAM HARI INI or TAK PERLU SIRAM: WET when yesterday was 8 mm or more or the last 3 days 25 mm or more, DRY on every other morning with the dry mornings counted (red from day 3, the Owner told at day 5), no call until the gauge is keyed. The Owner's water order - litres per tree, HOLD until a date, OFF - is a NEW shared setting `waterorder`, so the Apps Script must be v3.78.0. SUDAH SIRAM is one TASK_DONE row per lot with kind WATER on the road the work reports already use; it carries no people or hours and the labour roll-up passes over it. The manual Sunny / Rainy switch on the Weather page is replaced by the call: WEATHER stays SUNNY for the old engine. A setting the Sheet side does not know yet stays queued instead of being marked sent. Farm gauge only, never JPS.
 // v3.77.0 - ONE DOOR, AND THE PROGRAMME BY MONTH. The Owner, the evening v3.76.0 went live: 'i just found that is repeated button of similar function for programme', then 'reorganize the programme . show me which suppose i use and extra i would like to deleted . i cant see what is the programme by month'. He was right on both. (1) TWO DOORS ISSUED A SET: v3.76.0 isolated the old PROGRAMS engine and left the older Program Builder (AGRO_DRAFTS, v3.13) fully live - he issued the plan's own drench and fertiliser through it that night and both sat 'waiting for the Sandakan Purchaser to allocate a brand'. (2) THE MONTH WAS THE FOURTH TAB and a row said '6 products'. *** THE PROGRAMME now opens on MONTH for the Owner: three tabs (MONTH, TO BUY, RECORD), an amber NEEDS YOU box above them, twelve month buttons with done counts, every set with its mix on the page (NAMES ONLY folds it), ALL MONTHS, PRINT THIS MONTH (#ppprint, body.printing-pp). TODAY and COMING are folded in. The Purchaser keeps COMING and DONE; his buy list is THE STORE ▸ BUY only. *** CLOSED, ROUTES ONLY, NOTHING ERASED: Agronomist ▸ PROGRAM BUILDER with its crew cards and home bar; THE STORE ▸ AI ➔ BRAND, the old buy queue, RECEIVE AGAINST THE BUY LIST (it only ever listed that queue) and PROGRAMME CHECK; the August set list and FILL FROM THE PLAN on STOCK OUT; REPORTS ▸ PLAN vs DONE (the tab is WHAT WAS APPLIED now). myDirectives / overdueDirectives / unallocatedSlots / procureNeeds / directiveCardsHTML answer 'nothing' at the source, so every badge and list that read them is quiet without being rewritten; the Command tile's LATE counts overdue issued sets (ppOverdue). The Agronomist tile is WEATHER. Closing a programme also closes any Builder directive left open (ppCloseDrafts). *** A FAULT OF v3.76.0, FOUND BEFORE IT BIT: ppFileDone writes crew and hours on every lot's rows under one replyId, and the Sheet has no man-hours column for STOCK_OUT, so labourRows() read a three-lot set of 2 people x 5 h as 30 man-hours in the month ledger while the Programme's own DONE read 10. labourRows() now splits crew x hours across the lots of one reply by their tree counts whenever the rows carry no manHours of their own; rows filed before this release read right too. No Apps Script change. Original v3.76.0 note follows. // v3.76.0 - THE PROGRAMME: THE PLAN STAYS A PLAN, A SET IS ISSUED. The Owner, 2 Oct 2026, with last season's workbook and the 2026/27 one side by side: 'i have no idea what is the code on the set ... the past season still no yet close and the new programme are planing in the sheet but the material will be change due to weather.' Built from the tappable sample he approved (v3). The 57 rounds of the 2026/27 workbook are the PLAN: grey, no number, never overdue, his eyes only. A round becomes work when he ISSUES it, with the day, tanks, lots and mix as he wants them that day and a reason when they differ; that is when it takes its name, the next number in that month (October · Set 1, October · Fert 1). An issued set travels to every phone as one PROGRAMS record changed in place, with a rev so the newest change wins. The crew, in Bahasa: TANDA SIAP (day, tanks, lots, people, hours - the store is drawn for the tanks used) and TAK JADI HARI INI (a reason and the new day; the Owner is told). The Owner: MOVE, CHANGE THE MIX, SKIP, ADD A SET, RECORD AS DONE for any day this season. Short products are highlighted TO BUY: issued sets go to the Purchaser at once, planned rounds when the Owner presses SEND. MONTH shows done, current and planned on one page, and last season read only. Last season's three open sets are closed as Programme 26 shows them, with no stock row and no cost change. The old screen, CONFIRM COMPLETION and the plan editor read last season's records only and are no longer reachable from the Programme. NEEDS Apps Script v3.76.0 (PROGRAMS gains rev+x and newest-wins; STOCK_OUT gains SetId/PhaseId/ReplyId both ways; settings gains buyask). Proof: test_v3760.js, test_v3760_e2e.js, test_gs376.js.
@@ -1913,7 +1913,7 @@ function renderHub(){
   $('hub-name').textContent=(CFG&&CFG.worker)||'—';
   $('hub-role').textContent=tr('role_'+myRole(),ROLE_LABEL[myRole()]||myRole());
   $('hub-dev').innerHTML=((CFG&&CFG.device)||'—')+'<br>'+APP_VERSION;
-  {const hn=$('hubneed'); if(hn)hn.innerHTML=(myRole()==='OWNER')?needHomeHTML():'';}   // v3.106.0 H2a
+  {const hn=$('hubneed'); if(hn)hn.innerHTML=(myRole()==='OWNER')?needHomeHTML():(myRole()==='PURCHASER'?(()=>{try{return ckStoreHTML();}catch(e){return '';}})():'');}   // v3.106.0 H2a · v3.108.0 S2a the Purchaser's store check
   const HT=homeTiles();
   $('hubtiles').innerHTML=HT.map((k,ix)=>{
     const m=MODULES[k];if(!m)return '';
@@ -6117,7 +6117,8 @@ async function submitStockTake(){
   if($('st-count').value===''){err.textContent='Enter the physical count.';return;}
   const cnt=+$('st-count').value; if(!(cnt>=0)){err.textContent='Physical count cannot be negative.';return;}
   const sys=onHand(p), d=+(cnt-sys).toFixed(4);
-  if(Math.abs(d)<1e-9){toast('Count matches the system — nothing to adjust');return;}
+  if(Math.abs(d)<1e-9){ if(await ckSame(p,sys)){toast('✓ Count matches the app — store check done for '+p.name);refreshInventoryViews();return;}   // v3.108.0 S2a
+    toast('Count matches the system — nothing to adjust');return;}
   const v=+(d*(p.cpu||0)).toFixed(2);
   if(!confirm('Post stock-take adjustment?\n\n'+p.name+'\nSystem '+nf(sys)+' '+p.unit+' → counted '+nf(cnt)+' '+p.unit+
     '\nVariance '+(d<0?'':'+')+nf(d)+' '+p.unit+'  ('+(v<0?'-':'+')+'RM '+Math.abs(v).toFixed(2)+')'))return;
@@ -6126,7 +6127,8 @@ async function submitStockTake(){
     worker:CFG.worker,device:CFG.device,synced:false});
   $('st-count').value='';$('st-note').value='';
   toast('✓ Adjustment posted for '+p.name);
-  refreshInventoryViews();}
+  refreshInventoryViews();
+  try{if(typeof ckList==='function'&&ckList().length){ppTouch();if(typeof NEED_MEMO!=='undefined')NEED_MEMO=null;}}catch(e){}}   // v3.108.0 - the store check sees the count
 function renderStRecent(){
   const box=$('st-recent');if(!box)return;
   const rows=[...stock_adjust_ledger].reverse().slice(0,8);
@@ -8499,6 +8501,9 @@ function ppLogText(e){
     (e.crew?(' · '+e.crew+' crew × '+nf(e.hours)+' h'):'')+
     ((e.fin==='am'||e.fin==='pm')?(' · finished in the '+(e.fin==='am'?'morning':'afternoon')):'');   // v3.81.0
   else if(e.k==='wash')t='rain after the spraying of '+ppFmtS(e.d)+' ('+nf(e.mm)+' mm): '+(e.a==='again'?('sprayed again as '+(e.name||'')):'no need, it held');   // v3.81.0
+  else if(e.k==='chk')t='store check sent: '+(e.n||0)+' product'+(e.n===1?'':'s')+' to count'+(e.qk?' and a question for the crew':'');   // v3.108.0
+  else if(e.k==='chkans')t='store check: the crew answered '+(e.lab||e.a||'');
+  else if(e.k==='chkoff')t='store check cancelled';
   else t=String(e.k||'');
   return d+' · '+t+who;}
 
@@ -8507,7 +8512,12 @@ function ppLogText(e){
    stored, and the screens repainted. A phone that is online sends it at once. */
 function ppLog(x,entry){
   entry.at=now(); entry.by=ppMe();
-  x.log=(Array.isArray(x.log)?x.log:[]).concat([entry]).slice(-30);}
+  let L=(Array.isArray(x.log)?x.log:[]).concat([entry]);
+  /* v3.108.0 (review 6) - the oldest lines go first, but never a crew report or a recorded day: their people and hours are read back from here */
+  const keep=e=>!!e&&(e.k==='done'||e.k==='rec');
+  while(L.length>30){const i=L.findIndex(e=>!keep(e)); if(i<0)break; L.splice(i,1);}
+  if(L.length>200)L=L.slice(-200);   // re-review 3: a backstop
+  x.log=L;}
 /** Mark a record as changed here. `base` is the rev the Sheet is believed to hold: it is
  *  taken once, when a synced copy is first touched, and kept through every further local
  *  change until that change has gone up. Called BEFORE anything is awaited, so a pull that
@@ -8789,7 +8799,7 @@ function ppBuyStoreHTML(idp,more_){
   if(more_&&ppIsOwner()){const m=((a)=>a.rows.concat(a.nocard).filter(r=>!r.firm&&!r.sent).length)(ppBuyList(false));
     if(m>0)more='<div class="pp-note amb" id="pp-st-more"><b>'+m+' more</b> short on the plan and not sent to the Purchaser yet.'+
       '<button class="pp-ghost" id="pp-st-more-go" style="margin-top:8px" onclick="ppGoBuy()">THE PROGRAMME ▸ TO BUY ›</button></div>';}
-  return '<div class="pp" style="margin-bottom:10px"><div class="pp-mon" style="margin-top:0">📅 '+
+  return (idp==='pp-st-'?(()=>{try{return ckStoreHTML();}catch(e){return '';}})():'')+'<div class="pp" style="margin-bottom:10px"><div class="pp-mon" style="margin-top:0">📅 '+   // v3.108.0 S2a (review 8: THE STORE's copy only)
     ppT('Programme ','Program ')+esc((typeof PP_SEASON!=='undefined')?PP_SEASON:'')+' · '+n+'</div>'+ppPurHTML(idp||'pp-st-')+more+'</div>';}
 function ppGoBuy(){openModule('prog');ppTab('buy');}   // the Owner's door only
 function ppBuyStoreRender(){
@@ -9210,6 +9220,7 @@ function ppOwnHTML(){
   if(PPO.s==='move')return ppMoveHTML();
   if(PPO.s==='skip')return ppSkipHTML();
   if(PPO.s==='rec')return ppRecHTML();
+  if(PPO.s==='chk')return own?ckFormHTML():'';   // v3.108.0 S4a
   if(PPO.s==='new')return own?pqNewHTML():'';     // v3.83.0
   if(PPO.s==='from')return own?pqFromHTML():'';
   h=ppNeedHTML()+ppSegHTML();
@@ -9336,7 +9347,7 @@ function ppDetailHTML(){
       ((v.done&&v.done.n)?('Lot '+esc(v.done.lots.join(' '))+' was done on '+ppFmtS(v.done.date)+' before it was skipped; that draw stays on the record. Nothing more leaves the store.'):'Nothing left the store.')+'</div>';
     if(own)h+='<button class="pp-ghost" id="pp-o-unskip" onclick="ppUnskip()">PUT IT BACK</button>';
   }
-  return h+(own?ppHistHTML(v):'');}
+  return h+ckSetHTML(v)+(own?ppHistHTML(v):'');}   // v3.108.0 S4a
 async function ppSeen(){
   const v=ppFind(PPO.key); if(!v||!v.rec||!ppIsOwner())return;
   if(ppStale(v.rec))return;
@@ -10232,6 +10243,7 @@ function pjCrewHTML(){
 function pjCrewListHTML(){
   const today=todayISO(), sets=ppCrewList(), jobs=pjOn()?pjCrewList():[];
   let h='<div class="pp-g">'+ppT('Work the Owner has issued: sets, jobs and tree checks. Today ','Kerja yang dikeluarkan oleh Pengurus: set, kerja dan semak pokok. Hari ini ')+ppFmt(today)+'.</div>';
+  {let ckk='';try{ckk=ckCrewHTML();}catch(e){ckk='';} h+=ckk;}   // v3.108.0 S1a - a store check question, first
   if(typeof wtBoxHTML==='function'){let w='';try{w=wtBoxHTML('wt-k-');}catch(e){w='';}h+='<div id="wt-k-slot">'+w+'</div>';}
   /* a tree check the Owner issued is on this same list, above the sets and jobs */
   const tcH=(typeof tcCrewListHTML==='function')?tcCrewListHTML():'';
@@ -12553,6 +12565,186 @@ function ppGraftWarnHTML(v,o){
     ' that '+(t-fed===1?'is':'are')+' not fed. The trees fed in Lot '+esc(o.lots.join(' '))+': '+fed+'.'+
     '<button class="pp-ghost" id="pp-e-gw-use" style="margin-top:8px" onclick="ppEUseTrees('+fed+')">USE '+fed+' TREES</button></div>';}
 function ppEUseTrees(n){const e=$('pp-e-trees'); if(!e||e.disabled||!PPE)return; e.value=n; PPE.trees=+n||0; ppELive();}
+
+/* ======================================================================================
+   v3.108.0 · THE STORE CHECK - S1a S2a S3a S4a (the Owner, 25 Oct 2026, "agree")
+   ======================================================================================
+   Fert 3 (23 Oct) was issued for 171 trees while the card told the crew to skip the 9 grafts.
+   The Owner: "let field staff and purchase handle i will monitor". From any issued or done set he
+   asks for a check: the products to count and, if he wants, one question for the crew. The crew
+   answer on KERJA (two buttons); the Purchaser counts on THE STORE (the stock-take he already
+   keys); NEEDS YOU follows both and shows the result for 7 days.
+   STORED: x.chk on the set's own record - {id, at, by, pids[], qk:'graft'|'own'|'', q, n, trees[],
+   ex{pid:qty in the card unit}, ans{a:'a'|'b', by, at}, off}. It rides the record every phone already syncs.
+   REVIEW 1: only a DONE set can be asked (its crew no longer write TANDA SIAP on it), so the crew's answer
+   cannot cost a crew report in a sync clash; and the Purchaser never writes the record: a count is the
+   stock-take row he already keys - a count equal to the app now posts a stock-take row of 0, tagged ck,
+   instead of nothing - and the FIRST such row after the ask (review 3) is the answer, never an Owner
+   correction of a store row (review 2). Two hours of grace before the ask cover a slow phone clock (review 4). */
+const CK_DAYS=7;
+function ckOf(v){const x=v&&v.rec?ppX(v.rec):null; const c=x&&x.chk; return (c&&typeof c==='object'&&Array.isArray(c.pids)&&c.at)?c:null;}
+const CK_GRACE_MS=2*3600e3;
+function ckFrom(c){const t=Date.parse(String(c.at||'').slice(0,16).replace(' ','T')); if(!isFinite(t))return String(c.at||'').slice(0,16);
+  const d=new Date(t-CK_GRACE_MS),p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+/** The count that answers the check for this product: the first stock-take of it from the ask on - a person's count,
+ *  never an opening row nor the Owner's correction of a store row. Or null. */
+function ckCount1(c,pid){
+  const from=ckFrom(c); let r=null;
+  EVENTS.forEach(e=>{ if(!e||e.type!=='STOCK_ADJUST'||+e.pid!==+pid||(typeof isOpening==='function'&&isOpening(e)))return;
+    if(e.evUuid||e.corrId||e.adminEdit||e.adminVoid)return;
+    if(/^(Owner (void|edit) of|Rope re-stated)/.test(String(e.note||'')))return;   // re-review 1: the Sheet hands these back without their flags
+    const dt=String(e.dt||''); if(dt<from)return;
+    if(!r||dt<String(r.dt||''))r=e;});
+  return r;}
+function ckCounted(c,pid){const e=ckCount1(c,pid); if(!e)return null; const dl=+e.delta||0; return {d:dl,same:Math.abs(dl)<1e-9,dt:String(e.dt||''),by:e.worker||''};}
+function ckAsked(c){return !!(c&&(c.qk==='graft'||(c.qk==='own'&&String(c.q||'').trim())));}
+function ckState(c){
+  if(!c||c.off)return null;
+  const left=c.pids.filter(pid=>!ckCounted(c,pid)), wait=ckAsked(c)&&!c.ans;
+  return {left:left, wait:wait, open:!!(left.length||wait)};}
+/** The checks still open, and the ones done in the last 7 days (for NEEDS YOU). */
+function ckList(){
+  const out=[]; let sets=[]; try{sets=ppSets();}catch(e){return out;}
+  sets.forEach(v=>{const c=ckOf(v), s=ckState(c); if(!s)return; out.push({v:v,c:c,s:s});});
+  return out;}
+function ckQText(c,ms){
+  if(c.qk==='graft')return ms?('Adakah '+c.n+' pokok cantuman ('+(c.trees||[]).join(' ')+') diberi baja ini?'):('Were the '+c.n+' grafted trees ('+(c.trees||[]).join(' ')+') given this fertiliser?');
+  return String(c.q||'');}
+function ckALab(c,k,ms){
+  if(c.qk==='graft')return k==='a'?(ms?'DILANGKAU — TIDAK DIBERI':'SKIPPED — NOT GIVEN'):(ms?'DIBERI BAJA':'GIVEN');
+  return k==='a'?(ms?'YA':'YES'):(ms?'TIDAK':'NO');}
+function ckWho(o){return (o&&o.by?o.by:'')+(o&&o.at?(', '+rnShort(String(o.at).slice(0,10))):'');}
+
+/* ---------- S1a · the crew, on KERJA ---------- */
+function ckCrewHTML(){
+  if(myRole()!=='WORKER')return '';
+  const L=ckList().filter(x=>ckAsked(x.c)&&!x.c.ans); if(!L.length)return '';
+  return L.map(x=>{const k=ppArg(x.v.key);
+    return '<div class="ckbox" id="ck-crew-'+ppCss(x.v.key)+'"><div class="ckh">🔎 '+ppT('STORE CHECK','SEMAK STOR')+' · '+esc(ppNameBM(x.v))+(x.v.done&&x.v.done.date?(' ('+ppFmtS(x.v.done.date)+')'):'')+'</div>'+
+      '<div>'+esc(ckQText(x.c,LANG==='ms'))+'</div>'+
+      '<button class="pp-act ckb" id="ck-a-'+ppCss(x.v.key)+'" onclick="ckAns(\''+k+'\',\'a\')">'+esc(ckALab(x.c,'a',LANG==='ms'))+'</button>'+
+      '<button class="pp-ghost ckb" id="ck-b-'+ppCss(x.v.key)+'" onclick="ckAns(\''+k+'\',\'b\')">'+esc(ckALab(x.c,'b',LANG==='ms'))+'</button>'+
+      '<div class="cks">'+ppT('From the Owner. Your answer is kept on this set.','Daripada Pengurus. Jawapan anda disimpan pada set ini.')+'</div></div>';}).join('');}
+let CK_BUSY=false;
+async function ckAns(k,a){
+  if(CK_BUSY||(a!=='a'&&a!=='b'))return;
+  const v=ppFind(ppUnArg(k)); if(!v||!v.rec)return; if(ppStale(v.rec))return;
+  const x=ppX(v.rec), c=x&&x.chk; if(!c||c.off||c.ans)return;
+  CK_BUSY=true;
+  try{ c.ans={a:a,by:ppMe(),byId:(CFG&&CFG.uid)||'',at:now()}; ppLog(x,{k:'chkans',a:a,lab:ckALab(c,a,false)});
+    await ppSave(v.rec,false); ppSyncSoon();
+    toast('✓ '+ppT('Answer sent to the Owner','Jawapan dihantar kepada Pengurus')); }finally{CK_BUSY=false;}
+  ppAfter();}
+
+/* ---------- S2a · the Purchaser (and the Owner), on home and THE STORE ---------- */
+function ckStoreHTML(){
+  const r=myRole(); if(r!=='PURCHASER'&&r!=='OWNER')return '';
+  const L=ckList().filter(x=>x.s.left.length); if(!L.length)return '';
+  const ms=LANG==='ms';
+  return L.map(x=>{const c=x.c;
+    let h='<div class="ckbox" id="ck-st-'+ppCss(x.v.key)+'"><div class="ckh">🔎 '+esc(tr2('STORE CHECK','SEMAK STOR'))+' · '+esc(ms?ppNameBM(x.v):ppName(x.v))+'</div>'+
+      '<div class="cks">'+esc(tr2('Count the opened bags and bottles of:','Kira beg dan botol yang sudah dibuka:'))+'</div>';
+    c.pids.forEach(pid=>{const p=prodById(pid), done=ckCounted(c,pid);
+      h+='<div class="ckr"><span>'+esc(p?p.name:('#'+pid))+'</span>'+(done?('<b class="ckok">✓ '+esc(done.same?tr2('same as the app','sama dengan aplikasi'):((done.d>0?'+':'')+ppQty(done.d,p?p.unit:'')))+'</b>')
+        :('<button class="ckgo" id="ck-cnt-'+pid+'" onclick="ckCount('+(+pid)+')">'+esc(tr2('COUNT NOW ›','KIRA SEKARANG ›'))+'</button>'))+'</div>';});
+    if(ckAsked(c))h+='<div class="cks">'+(c.ans?(esc(tr2('The crew said: ','Jawapan kru: '))+'<b>'+esc(ckALab(c,c.ans.a,ms))+'</b> ('+esc(ckWho(c.ans))+')'):esc(tr2('The crew have not answered yet.','Kru belum menjawab.')))+'</div>';
+    if(c.qk==='graft'&&c.ans&&c.ans.a==='a'&&c.ex){const ex=c.pids.filter(pid=>+c.ex[pid]>0).map(pid=>{const p=prodById(pid); return ppQty(+c.ex[pid],p?p.unit:'')+' '+(p?p.name:'');});
+      if(ex.length)h+='<div class="cks">'+esc(tr2('So the store should hold about ','Jadi stor patut ada lebih kira-kira '))+'<b>'+esc(ex.join(' · '))+'</b>'+esc(tr2(' more than the app shows.',' daripada aplikasi.'))+'</div>';}
+    if(c.qk==='graft'&&c.ans&&c.ans.a==='b')h+='<div class="cks">'+esc(tr2('So the count should match the app.','Jadi kiraan patut sama dengan aplikasi.'))+'</div>';
+    return h+'</div>';}).join('');}
+let CK_PID=0;
+function ckCount(pid){
+  CK_PID=+pid||0;
+  openModule('inv','hub');
+  try{m8HubPick('hand');}catch(e){}
+  try{stOpen();}catch(e){}
+  setTimeout(()=>{const s=$('st-prod'); if(!s)return;
+    if(![...s.options].some(o=>+o.value===CK_PID)){const p=prodById(CK_PID); if(p){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o);}}
+    s.value=String(CK_PID); try{onStProd();}catch(e){} const c=$('st-count'); if(c){c.scrollIntoView({block:'center'});c.focus();}},120);}
+/** A count equal to the app posts nothing (as always) - except on a product an open store check asks for: then it posts
+ *  a stock-take row of 0 ("counted, the same as the app"), so the check has its answer and the record is not touched. */
+async function ckSame(p,sys){
+  const L=ckList().filter(x=>x.s.left.indexOf(+p.id)>=0); if(!L.length)return false;
+  await persistEvent({uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
+    counted:sys,before:sys,delta:0,qty:0,unit:p.unit,cost:0,ck:L[0].c.id,
+    note:(($('st-note')&&$('st-note').value.trim())||'')+(($('st-note')&&$('st-note').value.trim())?' · ':'')+'Store check: counted, the same as the app',
+    worker:CFG.worker,device:CFG.device,synced:false});
+  if($('st-note'))$('st-note').value=''; if($('st-count'))$('st-count').value='';
+  return true;}
+
+/* ---------- S3a · the Owner's NEEDS YOU line ---------- */
+function ckNeedLines(){
+  const out=[], ms=LANG==='ms', t=todayISO();
+  ckList().forEach(x=>{const c=x.c, s=x.s, nm=(ms?ppNameBM(x.v):ppName(x.v));
+    const crew=ckAsked(c)?(c.ans?(tr2('crew: ','kru: ')+ckALab(c,c.ans.a,ms)+' ('+ckWho(c.ans)+')'):tr2('crew: no answer yet','kru: belum menjawab')):'';
+    const cnt=c.pids.map(pid=>{const p=prodById(pid), dn=ckCounted(c,pid);
+      return (p?p.name:('#'+pid))+' '+(dn?(dn.same?tr2('same','sama'):((dn.d>0?'+':'')+ppQty(dn.d,p?p.unit:''))):tr2('not counted yet','belum dikira'));}).join(' · ');
+    if(s.open){out.push({lvl:'info',txt:nm+' '+tr2('store check: ','semak stor: ')+[crew,cnt].filter(Boolean).join(' · '),key:x.v.key}); return;}
+    /* done: the result for 7 days after the last answer or count */
+    let last=String((c.ans&&c.ans.at)||c.at).slice(0,10);
+    c.pids.forEach(pid=>{const dn=ckCounted(c,pid); if(dn&&dn.dt.slice(0,10)>last)last=dn.dt.slice(0,10);});   // review 3: the counts that answered it, no later one
+    if(ppDiff(t,last)<CK_DAYS)out.push({lvl:'info',txt:'✓ '+nm+' '+tr2('store check done: ','semak stor siap: ')+[crew,cnt].filter(Boolean).join(' · '),key:x.v.key});});
+  return out;}
+function ckGoSet(k){openModule('r_farm','prog'); ppOpenSet(k);}
+
+/* ---------- S4a · the Owner asks, from a set ---------- */
+let CKF=null;
+function ckGraft(v){   // the grafts the crew skip on a per-tree set issued for a count that includes them
+  if(!v||v.basis!=='P'||v.yg||bdGrouped(v)||typeof ygNgTrees!=='function')return null;
+  const g=ygNgTrees(v); if(!g.length)return null;
+  const fed=ppTrees(v.lots)-g.length, n=+v.trees||0; if(!(n>fed))return null;
+  return {trees:g, extra:n-fed};}
+function ckOpen(){
+  const v=ppFind(PPO.key); if(!v||!v.rec||!ppIsOwner()||v.st!=='done')return;
+  const g=ckGraft(v), pids=v.lines.filter(l=>l.card).map(l=>+l.pid);
+  CKF={key:v.key, pids:pids.slice(), qk:g?'graft':'', q:'', err:''};
+  PPO.s='chk'; ppRender(); ppTop();}
+function ckFormHTML(){
+  const v=CKF?ppFind(CKF.key):null;
+  if(!v||!v.rec)return '<button class="pp-back" onclick="ppToDetail()">‹ back</button><div class="pp-note">This set is no longer here.</div>';
+  const g=ckGraft(v), cards=v.lines.filter(l=>l.card);
+  let h='<button class="pp-back" id="ck-f-back" onclick="CKF=null;ppToDetail()">‹ back</button><div class="pp-ttl">Store check · '+esc(ppName(v))+'</div>'+
+    '<div class="pp-g">The Purchaser counts the products you tick (THE STORE, his home). The crew answer your question on KERJA. You follow both on NEEDS YOU. A count from two hours before you send it already counts.</div>'+
+    '<div class="pp-q">1 · What to count</div><div class="pp-opts">'+cards.map(l=>'<button class="pp-opt'+(CKF.pids.indexOf(+l.pid)>=0?' sel':'')+'" id="ck-f-p-'+l.pid+'" onclick="ckFPick('+(+l.pid)+')">'+esc(l.n)+'</button>').join('')+'</div>'+
+    '<div class="pp-q">2 · A question for the crew</div><div class="pp-opts">'+
+      (g?('<button class="pp-opt'+(CKF.qk==='graft'?' sel':'')+'" id="ck-f-q-graft" onclick="ckFQ(\'graft\')">Were the '+g.trees.length+' grafts given it?<small>SKIPPED / GIVEN</small></button>'):'')+
+      '<button class="pp-opt'+(CKF.qk==='own'?' sel':'')+'" id="ck-f-q-own" onclick="ckFQ(\'own\')">My own question<small>YES / NO</small></button>'+
+      '<button class="pp-opt'+(!CKF.qk?' sel':'')+'" id="ck-f-q-none" onclick="ckFQ(\'\')">No question<small>count only</small></button></div>';
+  if(CKF.qk==='graft'&&g)h+='<div class="pp-note">The crew read: “'+esc(ckQText({qk:'graft',n:g.trees.length,trees:g.trees},true))+'” If they answer SKIPPED, the Purchaser is told the store should hold about '+
+    esc(cards.filter(l=>CKF.pids.indexOf(+l.pid)>=0).map(l=>ppQty(+(l.q*g.extra).toFixed(3),l.u)+' '+l.n).join(' and '))+' more than the app shows.</div>';
+  if(CKF.qk==='own')h+='<label>Your question (the crew read it as you type it)</label><input id="ck-f-q" maxlength="160" value="'+esc(CKF.q)+'" placeholder="e.g. Adakah semua beg dibuka?" autocomplete="off" oninput="CKF.q=this.value">';
+  h+='<div class="pp-err" id="ck-f-err">'+esc(CKF.err||'')+'</div><button class="pp-act" id="ck-f-go" onclick="ckSend()">🔎 SEND THE STORE CHECK</button>';
+  return h;}
+function ckFPick(pid){if(!CKF)return; const i=CKF.pids.indexOf(+pid); if(i>=0)CKF.pids.splice(i,1); else CKF.pids.push(+pid); ppRender();}
+function ckFQ(k){if(!CKF)return; const e=$('ck-f-q'); if(e)CKF.q=e.value; CKF.qk=k; ppRender();}
+async function ckSend(){
+  if(!CKF||CK_BUSY||!ppIsOwner())return;
+  const v=ppFind(CKF.key); if(!v||!v.rec||v.st!=='done')return; if(ppStale(v.rec))return;
+  const e=$('ck-f-q'); if(e)CKF.q=e.value;
+  if(!CKF.pids.length){CKF.err='Tick at least one product to count.';return ppRender();}
+  if(CKF.qk==='own'&&!String(CKF.q||'').trim()){CKF.err='Type the question, or choose No question.';return ppRender();}
+  const g=ckGraft(v), x=ppX(v.rec)||{};
+  const c={id:uuid().slice(0,8),at:now(),by:ppMe(),pids:CKF.pids.map(Number),qk:CKF.qk,q:CKF.qk==='own'?String(CKF.q).trim().slice(0,160):'',ans:null};
+  if(CKF.qk==='graft'&&g){c.n=g.trees.length; c.trees=g.trees.slice(); c.ex={};
+    v.lines.forEach(l=>{ if(!l.card||c.pids.indexOf(+l.pid)<0)return; const p=prodById(l.pid); c.ex[+l.pid]=+ppConv(l.q*g.extra,l.u,p?p.unit:l.u).toFixed(3);});}
+  CK_BUSY=true;
+  try{ x.chk=c; v.rec.x=x; ppLog(x,{k:'chk',n:c.pids.length,qk:c.qk}); await ppSave(v.rec,false); ppSyncSoon(); }finally{CK_BUSY=false;}
+  CKF=null; toast('✓ Store check sent'); PPO.s='detail'; ppRender(); ppTop();}
+async function ckStop(){
+  const v=ppFind(PPO.key); if(!v||!v.rec||!ppIsOwner()||CK_BUSY)return; if(ppStale(v.rec))return;
+  const x=ppX(v.rec); if(!x||!x.chk)return;
+  CK_BUSY=true; try{x.chk.off=now(); ppLog(x,{k:'chkoff'}); await ppSave(v.rec,false); ppSyncSoon();}finally{CK_BUSY=false;}
+  ppRender();}
+/** On the Owner's set page: the button, or the check as it stands. */
+function ckSetHTML(v){
+  if(!ppIsOwner()||!v||!v.rec)return '';
+  const c=ckOf(v), s=ckState(c);
+  if(!s)return v.st==='done'?'<button class="pp-ghost blu" id="ck-o-ask" onclick="ckOpen()">🔎 ASK FOR A STORE CHECK</button>':'';   // review 1: asked on a done set only; re-review 4: a check stays shown wherever it is
+  const L=ckNeedLines().filter(l=>l.key===v.key);
+  return '<div class="ckbox" id="ck-o-box"><div class="ckh">🔎 STORE CHECK · sent '+esc(ckWho(c))+'</div>'+(ckAsked(c)?('<div class="cks">'+esc(ckQText(c,false))+'</div>'):'')+
+    (L.length?('<div>'+esc(L[0].txt)+'</div>'):'')+
+    (s.open?'<button class="pp-ghost rd" id="ck-o-stop" onclick="ckStop()">CANCEL THE CHECK</button>':'')+'</div>'+
+    ((s.open||v.st!=='done')?'':'<button class="pp-ghost blu" id="ck-o-ask" onclick="ckOpen()">🔎 ASK FOR ANOTHER STORE CHECK</button>');}
 function ppCDoneOpen(){
   const v=ppCrewSet(); if(!v)return;
   if(ppStale(v.rec))return;
@@ -14495,7 +14687,7 @@ function tcWalkOf(i,today){
   const k=Math.floor(tcDiff(today,d)/7); return k<=0?d:tcAddDays(d,7*k);}
 function tcItemOf(i,lot,today){
   const c=tcChk(i.chk), fl=c.kind==='flush';
-  const yt=c.kind==='yt', walk=fl?tcWalkOf(i,today):yt?String(i.day||'').slice(0,10):bdChkWalk(c), day=fl?walk:String(i.day||'').slice(0,10);   // v3.91.0 - a bud check walks under its own name · v3.98.0 - a young-tree look under its day
+  const yt=c.kind==='yt'||c.kind==='spot', walk=fl?tcWalkOf(i,today):yt?String(i.day||'').slice(0,10):bdChkWalk(c), day=fl?walk:String(i.day||'').slice(0,10);   // v3.91.0 - a bud check walks under its own name · v3.98.0 - a young-tree look under its day
   if(!tcOkDay(day))return null;
   const it=tcFill({chk:i.chk,lot:lot,walk:walk,day:day,iss:i.uuid,again:(!fl&&+i.again)?1:0,by:i.by||''},today);
   return ((c.sub||yt)&&!it.of)?null:it;}   // v3.91.0 - a second look with no tree left in the lot is not work (v3.98.0 - nor a lot with no young tree or graft)
@@ -14914,9 +15106,10 @@ function tcWItems(){
   const c=tcChk(TCW.chk); if(!c)return [];
   /* the Owner walks any lot himself: under the issue that covers it when there is one */
   const w=tcWork().filter(x=>x.chk===TCW.chk);
-  return LOT_KEYS.map(l=>w.find(x=>x.lot===l)||tcFill({chk:TCW.chk,lot:l,walk:c.kind==='flush'?tcFriday(today):c.kind==='yt'?today:bdChkWalk(c),day:'',iss:'',again:0},today)).filter(x=>!(c.sub||c.kind==='yt')||x.of);}
+  return LOT_KEYS.map(l=>w.find(x=>x.lot===l)||tcFill({chk:TCW.chk,lot:l,walk:c.kind==='flush'?tcFriday(today):(c.kind==='yt'||c.kind==='spot')?today:bdChkWalk(c),day:'',iss:'',again:0},today)).filter(x=>!(c.sub||c.kind==='yt'||c.kind==='spot')||x.of);}   // v3.109.0 - the spot check too
 function tcWItem(){return tcWItems().find(x=>x.lot===TCW.lot)||null;}
 function tcCurOf(it,tree){
+  if(spIs(it.chk))return spCurOf(it,tree);   // v3.109.0 - its answer under this issue only
   const a=tcAns(it.chk,it.walk,tree), c={v:{},photo:'',ph:0,had:null};
   if(a&&!a.skip){c.v=Object.assign({},a.v);a.un.forEach(f=>{c.v[f]='?';});c.ph=a.r.ph?1:0;if(a.r.photo)c.photo=a.r.photo;}
   if(a)c.had={at:a.r.at,by:a.r.by||'',skip:a.skip};
@@ -14924,7 +15117,7 @@ function tcCurOf(it,tree){
 function tcCrewOpen(chk){
   if(myRole()!=='WORKER')return;
   TCW=tcW0(); TCW.on=true; TCW.who='crew'; TCW.chk=chk;
-  TCW.s=(TC_PRAC[tcMe()]||bdIsBud(tcChk(chk))||(tcChk(chk)||{}).kind==='yt')?'lots':'prac';   // v3.98.0 - the young-tree look has its own "?" too   // v3.91.0 - the bud census has its own help, not the census practice
+  TCW.s=(TC_PRAC[tcMe()]||bdIsBud(tcChk(chk))||(tcChk(chk)||{}).kind==='yt'||spIs(chk))?'lots':'prac';   // v3.109.0 - the spot check has its own "?"   // v3.98.0 - the young-tree look has its own "?" too   // v3.91.0 - the bud census has its own help, not the census practice
   tcPaint(true);}
 /** From the home bar: into the Program tile, on the check. */
 function tcGo(chk){ppOpenTile(); if(myRole()==='WORKER'){pjCReset();tcCrewOpen(chk);}}
@@ -14970,7 +15163,7 @@ function tcWLot(lot,i){
      not heard from the Sheet since, must hear from it first */
   if((tcChk(TCW.chk)||{}).kind==='flush'&&tcClockBad()){TCW.err=tcT('The date of this phone is wrong. Press SYNC where there is a line, then open the flush check.','Tarikh telefon ini salah. Tekan SYNC di tempat ada talian, kemudian buka semakan pucuk.');TCW.s='lots';return tcPaint();}
   TCW.lot=lot; const it=tcWItem(); if(!it||!it.trees.length)return tcWLots();
-  if((tcChk(TCW.chk)||{}).kind==='yt'&&it.day&&it.day>tcToday()){TCW.err=tcT('This check is for ','Semakan ini untuk ')+tcDay(it.day)+'.';TCW.s='lots';return tcPaint();}   // v3.98.0 (review 6)
+  if(((tcChk(TCW.chk)||{}).kind==='yt'||spIs(TCW.chk))&&it.day&&it.day>tcToday()){TCW.err=tcT('This check is for ','Semakan ini untuk ')+tcDay(it.day)+'.';TCW.s='lots';return tcPaint();}   // v3.98.0 (review 6)
   let j=(typeof i==='number')?i:it.trees.findIndex(t=>!tcTreeDone(it,t));
   if(j<0){TCW.s='lotdone';return tcPaint(true);}
   tcShow(it,j); tcHold(); tcPaint(true);}
@@ -14982,7 +15175,7 @@ function tcStep(n){
 function tcSet(f,v){if(!TCW.cur||tcHeld()||(v==='?'&&!tcTapOk('set'+f)))return; TCW.cur.v[f]=(TCW.cur.v[f]===v&&v==='?')?'':v; TCW.err='';TCW.arm='';TCW.dirty=true;TCW.leave=false; tcPaint();}
 function tcTog(f){if(!TCW.cur||tcHeld()||!tcTapOk('tog'+f))return; TCW.cur.v[f]=TCW.cur.v[f]?0:1; TCW.err='';TCW.arm='';TCW.dirty=true;TCW.leave=false; tcPaint();}
 function tcHelp(id){TCW.help=(TCW.help===id)?'':id; TCW.arm=''; tcPaint();}
-function tcReady(){if((tcChk(TCW.chk)||{}).kind==='yt')return !!TCW.cur&&!!TCW.cur.v.pbz; return !!TCW.cur&&tcMust().every(q=>TCW.cur.v[q.id]);}
+function tcReady(){if((tcChk(TCW.chk)||{}).kind==='yt')return !!TCW.cur&&!!TCW.cur.v.pbz; /* v3.109.0 */ if(spIs(TCW.chk))return !!TCW.cur&&spReady(TCW.cur); return !!TCW.cur&&tcMust().every(q=>TCW.cur.v[q.id]);}
 function tcWrong(c){const v=c.v;return !!(v.canker||v.borer||v.dieback||v.wet||v.light==='S'||v.leaf==='1');}
 function tcUnsureNow(c){return tcMust().some(q=>c.v[q.id]==='?');}
 async function tcPhotoPick(inp){
@@ -15014,7 +15207,11 @@ async function tcSave(skip){
   TCW.busy=true; TCW.i=it.trees.indexOf(tree);
   const t=treeById(tree)||(typeof tsYoung==='function'?tsYoung(tree):null), row={k:'ROW',chk:it.chk,walk:it.walk,iss:it.iss||'',tree:tree,lot:t?t.lot:''};   // v3.98.0 - a new planting is not in TREE_MASTER
   if(skip)row.skip=1;
-  else if((tcChk(it.chk)||{}).kind==='yt'){row.v={pbz:String(c.v.pbz||'')}; row.row=tsQ(tree,tsWalkDay(it)); if(c.photo)row.photo=c.photo;}   // v3.98.0 - the young-tree look: one answer
+  else if((tcChk(it.chk)||{}).kind==='yt'){row.v={pbz:String(c.v.pbz||'')}; row.row=tsQ(tree,tsWalkDay(it)); if(c.photo)row.photo=c.photo;}
+  else if(spIs(it.chk)){   // v3.109.0 - the spot check: three answers, what was seen, the two photos as one picture
+    row.v={canopy:String(c.v.canopy||''),light:c.v.canopy==='N'?'':String(c.v.light||''),leaf:String(c.v.leaf||'')};
+    const nt=String(c.note||'').replace(/\s+/g,' ').trim().slice(0,SP_NOTE_MAX); if(nt)row.row=nt;
+    {const ph=spPhotoOut(c); if(ph)row.photo=ph;}}   // v3.98.0 - the young-tree look: one answer
   else{
     const v={}, un=[];
     tcMust().forEach(q=>{v[q.id]=c.v[q.id]; if(c.v[q.id]==='?')un.push(q.id);});
@@ -15117,7 +15314,7 @@ function tcPracHTML(){
 /* ----- lots, one tree, the comparison, the end of a lot ----- */
 function tcWalkTitle(it){
   const c=tcChk(TCW.chk);
-  return esc(tcChkName(TCW.chk))+((c&&(c.kind==='flush'||c.kind==='yt')&&it&&it.walk)?(' · '+esc(tcDay(it.walk))):'');}
+  return esc(tcChkName(TCW.chk))+((c&&(c.kind==='flush'||c.kind==='yt'||c.kind==='spot')&&it&&it.walk)?(' · '+esc(tcDay(it.walk))):'');}
 function tcSendLineHTML(){
   const n=tcUnsynced();
   if(TC_SERVED===false&&tcCanAsk())return '<div class="tc-note tc-r" id="tc-oldgs">'+tcT('The Google Sheet side is older than this app: the tree rows stay on this phone until it is updated.','Bahagian Google Sheet lebih lama daripada aplikasi ini: rekod pokok kekal di telefon ini sehingga ia dikemas kini.')+'</div>';
@@ -15160,7 +15357,7 @@ function tcWalkHTML(){
         '<span class="tc-rt"><span class="tc-pill '+(it.st==='done'?'tc-gr':it.done?'tc-a':'tc-y')+'">'+it.done+' / '+it.of+'</span></span></button>';});
     h+=tcSkipsHTML(items);
     if(TCW.err)h+='<div class="tc-note tc-r" id="tc-w-err">'+esc(TCW.err)+'</div>';
-    h+=tcSendLineHTML()+((bdIsBud(tcChk(TCW.chk))||(tcChk(TCW.chk)||{}).kind==='yt')?'':('<button class="tc-act tc-gh" id="tc-guide" onclick="tcCards(true)">📖 '+tcT('THE GUIDE','PANDUAN')+'</button>'));   // v3.91.0 - the bud census: its help is the "?" on the tree
+    h+=tcSendLineHTML()+((bdIsBud(tcChk(TCW.chk))||(tcChk(TCW.chk)||{}).kind==='yt'||spIs(TCW.chk))?'':('<button class="tc-act tc-gh" id="tc-guide" onclick="tcCards(true)">📖 '+tcT('THE GUIDE','PANDUAN')+'</button>'));   // v3.91.0 - the bud census: its help is the "?" on the tree
     return h;}
   const it=tcWItem();
   if(!it)return '<button class="tc-back" id="tc-up" onclick="tcWLots()">‹ '+tcT('back','kembali')+'</button><div class="tc-note" id="tc-w-none">'+tcT('This lot is not issued any more.','Lot ini tidak lagi dikeluarkan.')+'</div>';
@@ -15189,16 +15386,17 @@ function tcWalkHTML(){
   const ls=it.trees;
   if(ls.indexOf(TCW.tree)<0)return up+'<div class="tc-note" id="tc-w-none">'+tcT('This tree is not on the list any more.','Pokok ini tiada lagi dalam senarai.')+'</div>';
   TCW.i=ls.indexOf(TCW.tree);
-  const tree=TCW.tree, c=TCW.cur||tcCurOf(it,tree), fl=(tcChk(it.chk)||{}).kind==='flush', ref=TCW.who==='ref', bd=bdIsBud(tcChk(it.chk)), yt=(tcChk(it.chk)||{}).kind==='yt';   // v3.91.0 · v3.98.0
+  const tree=TCW.tree, c=TCW.cur||tcCurOf(it,tree), fl=(tcChk(it.chk)||{}).kind==='flush', ref=TCW.who==='ref', bd=bdIsBud(tcChk(it.chk)), yt=(tcChk(it.chk)||{}).kind==='yt', sp=spIs(it.chk);   // v3.91.0 · v3.98.0 · v3.109.0
   const ytn=yt&&typeof tsYoung==='function'&&!!tsYoung(tree);
-  let h=up+'<div class="tc-g" id="tc-pos">'+esc(ref?tcT('Reference tree','Pokok rujukan'):fl?tcT('Flush','Pucuk'):bd?tcT('Buds','Mata bunga'):yt?tcT('Young trees and grafts','Pokok muda dan cantuman'):tcT('Census','Banci'))+(ref?'':(' · Lot '+it.lot))+' · '+tcT('tree','pokok')+' '+(TCW.i+1)+' / '+ls.length+'</div>'+
+  let h=up+'<div class="tc-g" id="tc-pos">'+esc(ref?tcT('Reference tree','Pokok rujukan'):fl?tcT('Flush','Pucuk'):bd?tcT('Buds','Mata bunga'):yt?tcT('Young trees and grafts','Pokok muda dan cantuman'):sp?tcT('Spot check','Semakan terpilih'):tcT('Census','Banci'))+(ref?'':(' · Lot '+it.lot))+' · '+tcT('tree','pokok')+' '+(TCW.i+1)+' / '+ls.length+'</div>'+
     '<div class="tc-head"><span class="tc-tid'+(ytn?' ts-tidl':'')+'" id="tc-tid">'+esc(yt?tsLabel(tree):tree)+'</span><span><b>'+esc(tcClone(tree))+'</b>'+(tcIsGraft(tree)?('<br><span class="tc-pill tc-b">'+tcT('grafted','cantuman')+'</span>'):ytn?('<br><span class="tc-pill tc-gr">'+tcT('new planting','pokok baru')+'</span>'):'')+'</span>'+
     '<span class="tc-st"><button id="tc-prev" '+(TCW.i<=0?'disabled':'')+' onclick="tcStep(-1)">‹</button><button id="tc-nxt" '+(TCW.i>=ls.length-1?'disabled':'')+' onclick="tcStep(1)">›</button></span></div>'+
     '<div class="tc-bar"><i style="width:'+(it.of?Math.round(100*it.done/it.of):0)+'%"></i></div>';
-  if(crew&&!fl&&!bd&&!yt){const r0=tcAns('REF','REF',tree); if(r0&&!r0.skip)h+='<div class="tc-note tc-b" id="tc-refbanner">🌳 '+tcT('Reference tree. The manager has already checked this tree. Key what YOU see.','Pokok rujukan. Pengurus sudah semak pokok ini. Masukkan apa yang ANDA nampak.')+'</div>';}
+  if(crew&&!fl&&!bd&&!yt&&!sp){const r0=tcAns('REF','REF',tree); if(r0&&!r0.skip)h+='<div class="tc-note tc-b" id="tc-refbanner">🌳 '+tcT('Reference tree. The manager has already checked this tree. Key what YOU see.','Pokok rujukan. Pengurus sudah semak pokok ini. Masukkan apa yang ANDA nampak.')+'</div>';}
   if(c.had)h+='<div class="tc-g" id="tc-had">✓ '+(c.had.skip?tcT('Marked "cannot check" on ','Ditanda "tak dapat semak" pada '):tcT('Checked on ','Sudah disemak pada '))+esc(ppFmtS(String(c.had.at).slice(0,10)))+(c.had.by?(' · '+esc(c.had.by)):'')+'. '+tcT('Saving again replaces the answer.','Simpan semula untuk menukar jawapan.')+'</div>';
   if(bd){h+=bdHints(tree)+bdWalkTreeHTML(c);}   // v3.91.0 - four taps, one saves and moves on
   else if(yt){h+=tsWalkTreeHTML(c,it,tree);}   // v3.98.0 - three answers, a photo of the joint, SAVE
+  else if(sp){h+=spWalkTreeHTML(c,it,tree);}   // v3.109.0 - the spot check: three answers, a note, two photos, SAVE
   else if(fl){
     const q=tcQ('flush'), cur=c.v.flush;
     h+='<div class="tc-hq"><span class="tc-lab">'+esc(tcT(q.en,q.ms))+'</span><button class="tc-hb'+(TCW.help==='flush'?' tc-on':'')+'" id="tc-hb-flush" onclick="tcHelp(\'flush\')">?</button></div>'+(TCW.help==='flush'?tcHelpHTML(q):'')+
@@ -15229,7 +15427,7 @@ function tcWalkHTML(){
   else{
     /* v3.84.0 (T1a) - armed after the first tap: it says what the second tap will do, and what will be lost. The
        words are INSIDE the button, so it grows downward and the thumb is still on it. */
-    const armed=TCW.arm===tree, keyed=!!c.photo||Object.keys(c.v).some(k=>c.v[k]);
+    const armed=TCW.arm===tree, keyed=!!c.photo||!!c.p1||!!c.p2||!!String(c.note||'').trim()||Object.keys(c.v).some(k=>c.v[k]);   // v3.109.0 - the spot check's photos and note too
     h+='<button class="tc-act '+(armed?'tc-arm':'tc-gh')+'" id="tc-skip" onclick="tcSave(1)">'+(armed
         ?(tcT('TAP AGAIN: this tree cannot be checked','TEKAN SEKALI LAGI: pokok ini tak dapat disemak')+(keyed?('<span class="tc-skd" id="tc-skip-drop">'+((c.had&&!c.had.skip&&!TCW.dirty)
             ?tcT('This tree has answers. They will be replaced by "cannot check".','Pokok ini sudah ada jawapan. Ia akan diganti dengan "tak dapat semak".')
@@ -15307,6 +15505,7 @@ function tcNeedHTML(){
 function tcOwnHTML(){
   if(TCO.s==='issue'&&TCO.f)return tcIssueHTML();
   if(TCO.s==='tree'&&TCO.tree)return tcTreeHTML();
+  if(TCO.s==='spot'&&TCO.iss)return spResHTML();   // v3.109.0
   if(TCO.s==='gatelot'&&TCO.lot)return pzGateLotHTML();   // v3.85.0
   const un=tcUnsureList().length;
   const fuN=fuNeedN();   // v3.86.0
@@ -15392,7 +15591,7 @@ async function tcPbzFlip(tree){
   tcSyncSoon(); tcRenderOwner();}
 function tcPhotoRow(tree){
   let best=null;
-  TREE_LOG.forEach(r=>{if(r&&r.k==='ROW'&&r.tree===tree&&!r.refused&&(r.photo||r.ph)&&!(typeof TS_CHK!=='undefined'&&r.chk===TS_CHK)&&(!best||tcNewer(r,best)))best=r;});   // v3.98.0 - a joint photo is not the census photo
+  TREE_LOG.forEach(r=>{if(r&&r.k==='ROW'&&r.tree===tree&&!r.refused&&(r.photo||r.ph)&&!(typeof TS_CHK!=='undefined'&&r.chk===TS_CHK)&&r.chk!==SP_CHK&&(!best||tcNewer(r,best)))best=r;});   // v3.98.0 - a joint photo is not the census photo · v3.109.0 - nor a spot-check one
   return best;}
 async function tcPhotoShow(tree,uuid){
   const r=uuid?(TREE_LOG.find(x=>x&&x.uuid===uuid)||null):tcPhotoRow(tree); if(!r){toast('No photo for this tree',1);return;}   // v3.98.0 - or one row's own photo
@@ -15430,6 +15629,7 @@ function tcTreeHTML(){
   const walks=Object.keys(S.walks).sort().filter(w=>tcRow(TC_FL,w,t));
   h+='<div class="tc-sec">Friday flush</div>'+(walks.length?('<table class="tc-tbl">'+walks.slice(-8).map(w=>{const r=tcRow(TC_FL,w,t), q=tcQ('flush');
       return '<tr><td class="tc-l">'+esc(tcDay(w))+'</td><td><b>'+(r.skip?'not checked':esc(tcOptTxt(q,r.v&&r.v.flush)))+'</b></td></tr>';}).join('')+'</table>'):'<div class="tc-g">No flush walk keyed for this tree yet.</div>');
+  h+=spTreeSecHTML(t);   // v3.109.0
   h+=bdTreeSecHTML(t);   // v3.91.0
   h+='<button class="tc-act" id="tc-t-again" onclick="tcTreeWalk(\''+t+'\')">CHECK THIS TREE MYSELF ›</button>';
   return h;}
@@ -15476,6 +15676,7 @@ function tcFlushHTML(){
 /* ----- ISSUE & WALK ----- */
 function tcIssueOpen(chk){
   const c=tcChk(chk); if(!c||myRole()!=='OWNER')return;
+  if(c.kind==='spot')return spIssueOpen();   // v3.109.0 - he picks trees, not lots
   const today=tcToday(), lots={}, w=tcWork().filter(x=>x.chk===chk);
   if(c.kind==='flush')LOT_KEYS.forEach(l=>{lots[l]=w.some(x=>x.lot===l)?0:1;});
   else LOT_KEYS.forEach(l=>{lots[l]=((c.sub?bdReLeft(l).length>0:!bdChkTrees(chk,l).every(t=>tcRow(chk,bdChkWalk(c),t)))&&!w.some(x=>x.lot===l))?1:0;});   // v3.91.0 - by the check's own trees and walk
@@ -15487,6 +15688,7 @@ function tcIssueLot(l){if(TCO.f){ if(!TCO.f.lots[l]&&(tcChk(TCO.f.chk)||{}).kind
 function tcIssueDay(v){if(TCO.f){TCO.f.day=String(v||'').slice(0,10);TCO.f.err='';tcRenderOwner();}}
 function tcIssueAgain(v){if(TCO.f){TCO.f.again=v?1:0;tcRenderOwner();}}
 function tcIssueHTML(){
+  if(TCO.f&&TCO.f.spot)return spIssueHTML();   // v3.109.0
   const f=TCO.f, c=tcChk(f.chk), fl=c.kind==='flush', today=tcToday(), w=tcWork().filter(x=>x.chk===f.chk);
   const picked=LOT_KEYS.filter(l=>f.lots[l]);
   let h='<button class="tc-back" id="tc-up" onclick="tcOList()">‹ back</button><div class="tc-ttl">'+c.ic+' Issue: '+esc(c.en)+'</div>'+
@@ -15507,6 +15709,7 @@ function tcIssueHTML(){
     '<button class="tc-act tc-gh" id="tc-i-cancel" onclick="tcOList()">CANCEL</button>';
   return h;}
 async function tcIssueSave(){
+  if(TCO.f&&TCO.f.spot)return spIssueSave();   // v3.109.0
   const f=TCO.f; if(!f||f.busy||myRole()!=='OWNER')return;
   const c=tcChk(f.chk), picked=LOT_KEYS.filter(l=>f.lots[l]);
   if(!picked.length){f.err='Choose at least one lot.';return tcRenderOwner();}
@@ -15551,12 +15754,14 @@ function tcChecksHTML(){
     h+='<div class="tc-box" id="tc-c-'+c.id+'"><h4><span>'+c.ic+' '+esc(c.en)+'</span>'+(act.length?'<span class="tc-pill tc-b">ISSUED</span>':'<span class="tc-pill tc-y">NOT ISSUED</span>')+'</h4><div class="tc-g">'+esc(c.plan[0])+'.</div>';
     act.forEach(i=>{
       const lots=tcIssLots(i), mine=work.filter(x=>x.iss===i.uuid);
-      h+='<div class="tc-row"><span><b>Lot '+esc(lots.join(' '))+'</b> · '+(fl?('from '+esc(ppFmt(i.day))+', every 7 days'):esc(ppFmt(i.day)))+'<br><span class="tc-g">issued by '+esc(i.by||'—')+' on '+esc(ppFmtS(String(i.at).slice(0,10)))+(+i.again?' · every tree again':'')+
+      h+='<div class="tc-row"><span><b>Lot '+esc(lots.join(' '))+'</b> · '+(fl?('from '+esc(ppFmt(i.day))+', every 7 days'):esc(ppFmt(i.day)))+'<br><span class="tc-g">issued by '+esc(i.by||'—')+' on '+esc(ppFmtS(String(i.at).slice(0,10)))+((+i.again&&c.kind!=='spot')?' · every tree again':'')+
         (i.synced?'':' · <b style="color:#b26a00">not sent yet</b>')+'</span></span></div>'+
         mine.map(x=>'<div class="tc-row"><span>Lot '+x.lot+(fl?(' · walk of '+esc(ppFmtS(x.walk))):'')+'</span><span><b>'+x.done+' / '+x.of+'</b> '+tcPill(x.st,x.day)+'</span></div>').join('')+
+        (c.kind==='spot'?spIssLineHTML(i):'')+   // v3.109.0 - the chosen trees and their answers
         '<button class="tc-act '+(TCO.arm===i.uuid?'tc-arm':'tc-rd')+'" id="tc-stop-'+i.uuid+'" onclick="tcStop(\''+i.uuid+'\')">'+(TCO.arm===i.uuid?'TAP AGAIN TO STOP THIS CHECK':'STOP THIS CHECK')+'</button>';});
-    if(old)h+='<div class="tc-g" style="margin-top:6px">Stopped '+old+' time'+(old===1?'':'s')+' so far.</div>';
-    h+='<button class="tc-act'+(act.length?' tc-gh':'')+'" id="tc-issue-'+c.id+'" onclick="tcIssueOpen(\''+c.id+'\')">'+(act.length?'ISSUE AGAIN, OR MORE LOTS ›':'ISSUE THIS CHECK ›')+'</button></div>';});
+    if(old&&c.kind!=='spot')h+='<div class="tc-g" style="margin-top:6px">Stopped '+old+' time'+(old===1?'':'s')+' so far.</div>';
+    if(c.kind==='spot')h+=spPastHTML();   // v3.109.0 - earlier spot checks stay readable
+    h+='<button class="tc-act'+(act.length?' tc-gh':'')+'" id="tc-issue-'+c.id+'" onclick="tcIssueOpen(\''+c.id+'\')">'+(c.kind==='spot'?(act.length?'ISSUE ANOTHER SPOT CHECK ›':'ISSUE A SPOT CHECK ›'):act.length?'ISSUE AGAIN, OR MORE LOTS ›':'ISSUE THIS CHECK ›')+'</button></div>';});
   /* the practice */
   const pr=S.prac.slice().sort((a,b)=>tcNewer(a,b)?-1:1);
   h+='<div class="tc-sec">The practice on the staff phones</div>'+(pr.length?pr.slice(0,8).map(r=>'<div class="tc-row" id="tc-pr-'+r.uuid+'"><span><b>'+esc(r.by||'—')+'</b> · '+esc(r.device||'')+'</span><span>'+(+r.score||0)+' / '+TC_QUIZ.length+' · '+esc(ppFmtS(String(r.at).slice(0,10)))+'</span></div>').join('')
@@ -17263,6 +17468,7 @@ function bdIsBud(c){return !!(c&&c.kind==='bud');}
 function bdChkWalk(c){return (c&&c.walk)||'CE1';}
 /** The trees a check walks in a lot: CE2 leaves the nine grafts out; CE2B only its trees; the others every tree. */
 function bdChkTrees(chk,lot){
+  if(chk===SP_CHK)return spLotTrees(lot);   // v3.109.0 - the trees he chose
   if(typeof TS_CHK!=='undefined'&&chk===TS_CHK)return tsWalkTrees(lot);   // v3.98.0 - new plantings alive, grafts still waiting
   if(chk===BD_CHK)return tcTrees(lot).filter(t=>!tcIsGraft(t));
   if(chk===BD_RE)return bdReWalk(lot);
@@ -26204,10 +26410,18 @@ function prevDayStr(d){
   t.setDate(t.getDate()-1);
   return t.getFullYear()+'-'+ydPad(t.getMonth()+1)+'-'+ydPad(t.getDate());}
 
+/* v3.110.0 - the audit is cut off at the season: a sales day before the open season's first
+   day belongs to a closed season, whose figures are final, and is no longer audited or flagged. */
+function yieldCut(){return (typeof seasonFrom==='function')?seasonFrom():'';}
+function yieldClosedDays(){
+  const f=yieldCut(); if(!f)return [];
+  const m={}; EVENTS.forEach(e=>{if(!e||e.type!=='DISPATCH')return; const d=String(e.dt||'').slice(0,10); if(d.length===10&&d<f)m[d]=1;});
+  return Object.keys(m).sort();}
 function yieldAudit(){
-  const days={};
+  const days={}, cut=yieldCut();
   EVENTS.filter(e=>e.type==='DISPATCH').forEach(e=>{
     const d=String(e.dt||'').slice(0,10); if(d.length!==10)return;
+    if(cut&&d<cut)return;   // v3.110.0 - a closed season is not audited
     const row=days[d]||(days[d]={kg:0,value:0,invoices:[],scale:{},declared:0});
     row.kg=+((row.kg+(+e.total_kg||0)).toFixed(2));
     row.value=+((row.value+(+e.total_value_rm||0)).toFixed(2));
@@ -26273,7 +26487,10 @@ function renderYieldAudit(){
       ' kg</b>. Outside that, the two signatures disagree and somebody has to explain why.</div>'+
     (flags.length
       ? '<div class="critbox">⚠ '+flags.length+' unresolved mismatch'+(flags.length>1?'es':'')+'</div>'
-      : '<div class="okbox">✓ Every dispatched day reconciles against its harvest count.</div>')+
+      : (rows.length?'<div class="okbox">✓ Every dispatched day reconciles against its harvest count.</div>':''))+
+    (function(){const cd=yieldClosedDays(); if(!cd.length)return '';   // v3.110.0
+      return '<div class="cnote">Season <b>'+esc(seasonName()||'')+'</b> from <b>'+esc(yieldCut())+'</b>. '+cd.length+' sales day'+(cd.length>1?'s':'')+
+        ' before it ('+esc(cd[0])+' – '+esc(cd[cd.length-1])+') belong to a closed season and are no longer audited or flagged.</div>';})()+
     (rows.length? rows.map(r=>{
         const bad=r.status!=='OK';
         return '<div class="ycard'+(bad&&!r.acknowledged?' bad':(bad?' answered':''))+'">'+
@@ -26297,7 +26514,7 @@ function renderYieldAudit(){
           (bad&&!r.acknowledged?('<button class="bigbtn ghost" style="padding:11px;font-size:13px;margin-top:9px" '+
             'onclick="acknowledgeYield(\''+esc(r.day)+'\')">✍️ RECORD THE EXPLANATION</button>'):'')+
         '</div>';}).join('')
-      :'<div class="alertnone">Nothing to audit yet — no dispatch has been confirmed.</div>')+
+      :'<div class="alertnone">'+(yieldCut()?'Nothing to audit yet this season — no sale since '+esc(yieldCut())+'.':'Nothing to audit yet — no dispatch has been confirmed.')+'</div>')+
     '<p class="small">An alert is never cleared by editing a figure. The Owner records the explanation and '+
     'both the alert and the answer stay on the record for good.</p>;'.slice(0,-1);}
 
@@ -32825,7 +33042,7 @@ function ownVsLine(r,all){
 let NEED_MEMO=null, NEED_SHOWN=[];
 function needList(){
   if(myRole()!=='OWNER')return [];
-  const key=EVENTS.length+'|'+((typeof CORRECTIONS!=='undefined')?CORRECTIONS.filter(c=>String(c.status||'').toUpperCase()==='PENDING').length:0)+'|'+todayISO()+'|'+LANG;   // re-review 2
+  const key=EVENTS.length+'|'+((typeof CORRECTIONS!=='undefined')?CORRECTIONS.filter(c=>String(c.status||'').toUpperCase()==='PENDING').length:0)+'|'+todayISO()+'|'+LANG+'|'+((typeof PROGRAMS!=='undefined')?PROGRAMS.reduce((s,p)=>s+(+(p&&p.rev)||0),0):0);   // re-review 2 · v3.108.0 a set changed (a store check answered)
   if(NEED_MEMO&&NEED_MEMO.key===key&&Date.now()-NEED_MEMO.at<15000)return NEED_MEMO.list;   // review 4: once per paint, not four times
   const list=needListBuild(); NEED_MEMO={key:key,at:Date.now(),list:list}; return list;}
 function needListBuild(){
@@ -32859,6 +33076,7 @@ function needListBuild(){
   {const cr=(T(()=>creditAdvice())||[]).filter(c=>c.raise||c.overdrawn);
    if(cr.length)add('warn','💳',tr2('Credit to top up: ','Kredit perlu ditambah: ')+cr.map(c=>String(c.name||'')).filter(Boolean).join(' · '),'r_money','owed');}
   {const o=T(()=>rcAlert()); if(o&&o.txt&&o.hot)add('warn','💵',String(o.txt).replace(/^💵\s*/,''),'r_money','owed');}   // review 5: only money unpaid over 14 days; the rest is on MONEY
+  {(T(()=>ckNeedLines())||[]).forEach(l=>{out.push({lvl:l.lvl,ic:'🔎',txt:l.txt,room:'r_farm',tab:'prog',fn:'ckGoSet',arg:l.key});});}   // v3.108.0 S3a
   // the shed and the scale
   {const s=T(()=>scAlert()); if(s&&s.txt&&!(T(()=>scMissedLastNight())&&!dashHarvest()))add(s.hot?'warn':'info','🏚',String(s.txt).replace(/^🏚\s*/,''),'r_sales','shed');}   // v3.107.0 D3a
   {const k=T(()=>kfAlert()); if(k&&k.txt)add('info','⚖️',String(k.txt).replace(/^⚖️\s*/,''),'r_admin','yield');}   // review 5: answered in YIELD AUDIT
@@ -32948,6 +33166,7 @@ function dashGlanceHTML(){
 function needGo(i){
   const x=NEED_SHOWN[+i]||needList()[+i]; if(!x)return;   // review 4: the line that was drawn
   if(x.room==='sync'){go('sync');return;}
+  if(x.fn&&typeof window[x.fn]==='function'){window[x.fn](x.arg);return;}   // v3.108.0 - a line that opens one set
   openModule(x.room,x.tab);}
 function needRowHTML(x,i){
   return '<div class="nyl '+x.lvl+'" id="ny-'+i+'" onclick="needGo('+i+')"><span class="nyd"></span><span class="nyt">'+esc(x.ic)+' '+esc(x.txt)+'</span><span class="nyg">›</span></div>';}
@@ -33707,3 +33926,248 @@ function renderHarvestReport(){
        'This is the only screen in the app that prints. The day-by-day table is always on the printed sheet, whether or not it is open here.'))+'</p>';
 
   box.innerHTML=h;}
+
+/* ======================================================================================
+   v3.109.0 · THE SPOT CHECK — the Owner picks the trees, the crew answers four questions
+   ======================================================================================
+   Asked 8 Nov 2026 after the Friday walk of 6 Nov: twelve trees went from "leaves open"
+   back to a new shoot without ever being keyed hard. The Owner wants the crew to cross-check
+   them in the app, so the answers are kept: where the new shoots are (whole tree or a few
+   branches), where they come from (the branch tips, or the trunk and big branches - water
+   shoots), what the young leaves look like (eaten, curled, burnt, dropping), and two photos.
+
+   It is a tree check like the others (TREE_LOG, the TREE_CHECKS tab), so it travels by the
+   sync that is already there and needs NO change to the Apps Script:
+     ISS  chk SP1 · lots · day · again=1 · row = the chosen trees, "A-026 B-049 …"
+     ROW  chk SP1 · walk = the issue's day · iss · tree · v.canopy = W whole / F few / N none
+          · v.light = T tips / K trunk / B both ('' when there is no new shoot)
+          · v.leaf = the damage seen, E eaten C curled R burnt D dropping, or N none
+          · row = what the crew wrote (at most SP_NOTE_MAX characters) · photo = the two
+          photos side by side in one picture (one row carries one photo).
+   The Sheet keeps every one of these as text in the columns it already has.
+   ====================================================================================== */
+var SP_CHK='SP1';   // var, not const: read by bdChkTrees and tcPhotoRow, defined far above (review)
+const SP_NOTE_MAX=300, SP_TREE_MAX=60;
+TC_CHECKS.push({id:SP_CHK,kind:'spot',ic:'🔎',en:'Spot check of chosen trees',ms:'Semakan pokok terpilih',
+  plan:['You choose the trees; the crew answers 4 questions with 2 photos on each','Pengurus pilih pokok; pekerja jawab 4 soalan dengan 2 gambar setiap pokok'],mons:[]});
+const SP_Q1=[['W','WHOLE TREE','SELURUH POKOK'],['F','A FEW BRANCHES','BEBERAPA DAHAN'],['N','NO NEW SHOOT','TIADA PUCUK BARU']];
+const SP_Q2=[['T','BRANCH TIPS','HUJUNG DAHAN'],['K','TRUNK OR BIG BRANCHES (water shoots)','BATANG ATAU DAHAN BESAR (tunas air)'],['B','BOTH','KEDUA-DUANYA']];
+const SP_Q3=[['E','EATEN','DIMAKAN'],['C','CURLED','KERINTING'],['R','BURNT','TERBAKAR'],['D','DROPPING','GUGUR']];
+const SP_HELP={
+  sp1:['Stand back and look at the whole crown. Are the new red shoots all over the tree, or only on a few branches?','Berdiri jauh sedikit dan lihat seluruh kanopi. Pucuk merah baru ada di seluruh pokok, atau di beberapa dahan sahaja?'],
+  sp2:['Follow a new shoot down. Does it grow from the tip of a branch, or straight out of the trunk or a big branch (a water shoot)?','Ikut pucuk baru ke bawah. Ia tumbuh dari hujung dahan, atau terus dari batang atau dahan besar (tunas air)?'],
+  sp3:['Look closely at the young leaves. Tap every sign you see. If the young leaves are clean, tap NO DAMAGE.','Lihat dekat daun muda. Tekan setiap tanda yang nampak. Jika daun muda bersih, tekan TIADA KEROSAKAN.']};
+function spIs(chk){return (tcChk(chk)||{}).kind==='spot';}
+function spLab(list,code){const o=list.find(x=>x[0]===code); return o?tcT(o[1],o[2]):'';}
+function spDmgTxt(s,bm){s=String(s||''); if(!s)return '—'; if(s==='N')return bm?tcT('no damage','tiada kerosakan'):'no damage';
+  return SP_Q3.filter(o=>s.indexOf(o[0])>=0).map(o=>bm?tcT(o[1].toLowerCase(),o[2].toLowerCase()):o[1].toLowerCase()).join(', ')||'—';}
+/** The chosen trees of an issue, in the farm's order, only real trees, at most SP_TREE_MAX. */
+function spIssTrees(i){
+  const want={}; String((i&&i.row)||'').split(/[\s,]+/).forEach(t=>{if(/^[A-Z]-\d{1,4}$/.test(t))want[t]=1;});
+  return tcAllTrees().filter(t=>want[t]).slice(0,SP_TREE_MAX);}
+/** The trees the crew walk in one lot: those of the issue that counts for the lot now. */
+function spLotTrees(lot){const i=tcState().eff[SP_CHK+'|'+lot]; return i?spIssTrees(i).filter(t=>bdLot(t)===lot):[];}
+/** One pass over the log per state of it (review: a scan per tree made the pages slow): the newest
+ *  row, and the newest row with a photo, of each tree under each spot check. */
+let SP_MEMO={s:null,n:-1,a:{},p:{}};
+function spIdx(){
+  const S=tcState(); if(SP_MEMO.s===S&&SP_MEMO.n===TREE_LOG.length)return SP_MEMO;
+  const a={},p={};
+  TREE_LOG.forEach(r=>{if(!r||r.refused||r.k!=='ROW'||r.chk!==SP_CHK||!r.iss||!r.tree)return; const k=r.iss+'|'+r.tree;
+    if(!a[k]||tcNewer(r,a[k]))a[k]=r; if((r.photo||r.ph)&&(!p[k]||tcNewer(r,p[k])))p[k]=r;});
+  return SP_MEMO={s:S,n:TREE_LOG.length,a:a,p:p};}
+/** The newest answer for a tree under one issue (rows keyed under it). */
+function spAnsOf(i,tree){return (i&&spIdx().a[i.uuid+'|'+tree])||null;}
+/** The newest row of a tree under one issue that carries a photo. */
+function spPhotoRow(i,tree){return (i&&spIdx().p[i.uuid+'|'+tree])||null;}
+/** The form for one tree: its answer under THIS issue only (review: a second spot check the same day
+ *  showed the first one's answers filled in, ready to be saved again without a look). */
+function spCurOf(it,tree){
+  const i=tcState().iss.find(x=>x.uuid===it.iss), r=i?spAnsOf(i,tree):null, c={v:{},photo:'',ph:0,had:null,note:'',p1:'',p2:'',pj:''};
+  if(r&&!r.skip){c.v=Object.assign({},r.v||{}); c.note=String(r.row||''); const ph=spPhotoRow(i,tree); c.ph=ph?1:0;}
+  if(r)c.had={at:r.at,by:r.by||'',skip:!!r.skip};
+  return c;}
+
+/* ---------- the Friday walks: the trees that went back to a new shoot ---------- */
+/** The last Friday walk that has answers. */
+function spLastWalk(){const S=tcState(); const w=Object.keys(S.walks).sort(); return w.length?w[w.length-1]:'';}
+/** The stage a tree was keyed at on a walk, or null. */
+function spStage(w,t){const r=tcRow(TC_FL,w,t); return (r&&!r.skip&&r.v&&r.v.flush!=null&&String(r.v.flush)!=='')?+r.v.flush:null;}
+/** Trees (grafts left out) at stage 0-1 on the last walk that had open or hard leaf (3 or 4) on an earlier walk. */
+function spBackTrees(){
+  const w=spLastWalk(); if(!w)return [];
+  const before=Object.keys(tcState().walks).sort().filter(x=>x<w);
+  return tcAllTrees().filter(t=>{if(tcIsGraft(t))return false; const s=spStage(w,t); if(s==null||s>1)return false;
+    return before.some(b=>{const x=spStage(b,t); return x!=null&&x>=3;});});}
+/** The last few Friday stages of a tree, as "2-3-3-1". */
+function spFridays(t,n){
+  const w=Object.keys(tcState().walks).sort().slice(-(n||4));
+  return w.map(x=>{const s=spStage(x,t); return s==null?'·':String(s);}).join('-');}
+
+/* ---------- the Owner: issue ---------- */
+function spIssueOpen(){
+  if(myRole()!=='OWNER')return;
+  TCO.v='issue'; TCO.s='issue';
+  TCO.f={chk:SP_CHK,spot:1,trees:{},lot:'A',day:tcToday(),err:'',busy:false};
+  tcRenderOwner(); tcOTop();}
+function spPick(t){const f=TCO.f; if(!f||!f.spot||!treeById(t))return; if(f.trees[t])delete f.trees[t]; else f.trees[t]=1; f.err=''; tcRenderOwner();}
+function spPickLot(l){const f=TCO.f; if(!f||!f.spot||LOT_KEYS.indexOf(l)<0)return; f.lot=l; tcRenderOwner();}
+function spPickBack(){const f=TCO.f; if(!f||!f.spot)return; spBackTrees().forEach(t=>{f.trees[t]=1;}); f.err=''; tcRenderOwner();}
+function spPickNone(){const f=TCO.f; if(!f||!f.spot)return; f.trees={}; f.err=''; tcRenderOwner();}
+function spChosen(f){return tcAllTrees().filter(t=>f.trees[t]);}
+function spIssueHTML(){
+  const f=TCO.f, c=tcChk(SP_CHK), today=tcToday(), ch=spChosen(f), back=spBackTrees(), lw=spLastWalk();
+  const lots=LOT_KEYS.filter(l=>ch.some(t=>bdLot(t)===l)), w=tcWork().filter(x=>x.chk===SP_CHK), dup=lots.filter(l=>w.some(x=>x.lot===l));
+  let h='<button class="tc-back" id="tc-up" onclick="tcOList()">‹ back</button><div class="tc-ttl">'+c.ic+' Issue: '+esc(c.en)+'</div>'+
+    '<div class="tc-g">You choose the trees. On each one the crew answers: <b>1</b> where the new shoots are · <b>2</b> where they come from (branch tips, or trunk and big branches = water shoots) · <b>3</b> what the young leaves look like · <b>4</b> two photos, the whole tree and one shoot close up.</div>';
+  if(back.length&&lw)h+='<button class="tc-act tc-gh" id="sp-i-back" onclick="spPickBack()">＋ The '+back.length+' tree'+(back.length===1?'':'s')+' back to a new shoot on the walk of '+esc(ppFmtS(lw))+'</button>'+
+    '<div class="tc-g" style="margin-top:4px">At 0 or 1 on that walk after having open or hard leaf on an earlier one; grafts left out.</div>';
+  h+='<div class="tc-hq"><span class="tc-lab">Chosen · '+ch.length+' tree'+(ch.length===1?'':'s')+'</span>'+(ch.length?'<button class="tc-back" id="sp-i-none" onclick="spPickNone()">clear</button>':'')+'</div>'+
+    (ch.length?('<div class="tc-ids" id="sp-i-chosen">'+ch.map(t=>'<button class="tc-bad" id="sp-i-c-'+t+'" onclick="spPick(\''+t+'\')">'+t+' ✕</button>').join('')+'</div>')
+      :'<div class="tc-g" id="sp-i-empty">No tree chosen yet. Use the button above, or tap trees below.</div>');
+  h+='<div class="tc-hq"><span class="tc-lab">Tap a tree to add or remove it</span></div>'+
+    '<div class="tc-seg" id="sp-i-lots">'+LOT_KEYS.map(l=>'<button id="sp-i-lot-'+l+'" class="'+(f.lot===l?'tc-on':'')+'" onclick="spPickLot(\''+l+'\')">Lot '+l+'</button>').join('')+'</div>'+
+    '<div class="tc-ids" id="sp-i-grid">'+tcTrees(f.lot).map(t=>{const s=lw?spStage(lw,t):null;
+      return '<button id="sp-i-t-'+t+'" class="'+(f.trees[t]?'tc-bad':'')+'" onclick="spPick(\''+t+'\')">'+t+'<small>'+(tcIsGraft(t)?' graft':'')+(s!=null?(' · '+s):'')+'</small></button>';}).join('')+'</div>'+
+    (lw?'<div class="tc-g" style="margin-top:4px">The small number is the stage on the walk of '+esc(ppFmtS(lw))+'.</div>':'');
+  h+='<div class="tc-hq"><span class="tc-lab">Which day</span></div><input type="date" class="tc-date" id="tc-i-day" min="'+today+'" value="'+esc(f.day)+'" onchange="tcIssueDay(this.value)">'+
+    '<div class="tc-g" style="margin-top:5px">'+(tcOkDay(f.day)?esc(tcDay(f.day)):'Choose a day.')+'</div>';
+  if(ch.length>SP_TREE_MAX)h+='<div class="tc-note tc-r" id="sp-i-max">At most '+SP_TREE_MAX+' trees in one spot check.</div>';
+  if(dup.length)h+='<div class="tc-note" id="tc-i-dup">A spot check is already open in Lot '+dup.join(', ')+'. Issuing this one replaces it there; its answers so far stay on its page.</div>';
+  h+='<div class="tc-err" id="tc-i-err">'+esc(f.err||'')+'</div>'+
+    '<button class="tc-act" id="tc-i-save" '+((ch.length&&ch.length<=SP_TREE_MAX&&tcOkDay(f.day))?'':'disabled')+' onclick="tcIssueSave()">ISSUE TO THE CREW · '+ch.length+' TREE'+(ch.length===1?'':'S')+'</button>'+
+    '<button class="tc-act tc-gh" id="tc-i-cancel" onclick="tcOList()">CANCEL</button>';
+  return h;}
+async function spIssueSave(){
+  const f=TCO.f; if(!f||!f.spot||f.busy||myRole()!=='OWNER')return;
+  const ch=spChosen(f);
+  if(!ch.length){f.err='Choose at least one tree.';return tcRenderOwner();}
+  if(ch.length>SP_TREE_MAX){f.err='At most '+SP_TREE_MAX+' trees in one spot check.';return tcRenderOwner();}
+  if(!tcOkDay(f.day)||f.day<tcToday()){f.err='Choose today or a later day.';return tcRenderOwner();}
+  const lots=LOT_KEYS.filter(l=>ch.some(t=>bdLot(t)===l));
+  f.busy=true;
+  try{await tcAdd({k:'ISS',chk:SP_CHK,lots:lots.join(' '),day:f.day,rep:0,again:1,row:ch.join(' ')});}finally{f.busy=false;}
+  toast('✓ Issued: spot check · '+ch.length+' tree'+(ch.length===1?'':'s'));
+  TCO.f=null; TCO.s='list'; TCO.v='issue'; tcRenderOwner(); tcOTop(); tcSyncSoon(300);
+  try{if(typeof renderHub==='function'&&!curModule)renderHub();}catch(e){}}
+
+/* ---------- the Owner: the box in ISSUE & WALK, the answers, the tree page ---------- */
+function spIssLineHTML(i){
+  const ls=tcIssLots(i), ts=spIssTrees(i).filter(t=>ls.indexOf(bdLot(t))>=0), done=ts.filter(t=>spAnsOf(i,t)).length;   // review: a lot taken over by a newer spot check is counted there
+  return '<div class="tc-ids" id="sp-l-'+i.uuid+'">'+ts.map(t=>'<button class="'+(spAnsOf(i,t)?'tc-fine':'')+'" onclick="spResOpen(\''+i.uuid+'\')">'+t+'</button>').join('')+'</div>'+
+    '<button class="tc-act" id="sp-see-'+i.uuid+'" onclick="spResOpen(\''+i.uuid+'\')">SEE THE ANSWERS · '+done+' / '+ts.length+' ›</button>';}
+function spPastHTML(){
+  const S=tcState(), act=tcActive(SP_CHK), past=S.iss.filter(i=>i.chk===SP_CHK&&act.indexOf(i)<0).slice().reverse().slice(0,6);
+  if(!past.length)return '';
+  return '<div class="tc-g" style="margin-top:8px"><b>Earlier spot checks</b></div>'+past.map(i=>{const ts=spIssTrees(i), d=ts.filter(t=>spAnsOf(i,t)).length;
+    return '<button class="tc-li" id="sp-past-'+i.uuid+'" onclick="spResOpen(\''+i.uuid+'\')"><span class="tc-ic">🔎</span><span><b>'+esc(ppFmtS(String(i.day||'').slice(0,10)))+' · '+ts.length+' trees</b><small>'+d+' answered</small></span><span class="tc-rt">›</span></button>';}).join('');}
+function spResOpen(id){
+  if(myRole()!=='OWNER')return;
+  const i=tcState().iss.find(x=>x.uuid===id&&x.chk===SP_CHK); if(!i)return;
+  TCO.v='issue'; TCO.s='spot'; TCO.iss=id; tcRenderOwner(); tcOTop();}
+function spPhotoGo(id,t){const i=tcState().iss.find(x=>x.uuid===id); if(!i)return; const r=spPhotoRow(i,t); if(r)tcPhotoShow(t,r.uuid); else toast('No photo for this tree',1);}
+function spResHTML(){
+  const i=tcState().iss.find(x=>x.uuid===TCO.iss&&x.chk===SP_CHK);
+  const up='<button class="tc-back" id="tc-up" onclick="TCO.iss=\'\';tcOList()">‹ back</button>';
+  if(!i)return up+'<div class="tc-note">This spot check is not on this phone.</div>';
+  const ts=spIssTrees(i), ans=ts.map(t=>({t:t,r:spAnsOf(i,t)})), got=ans.filter(x=>x.r&&!x.r.skip);
+  const cnt=(f,v)=>got.filter(x=>String((x.r.v||{})[f]||'')===v).length;
+  const dmg=got.filter(x=>{const s=String((x.r.v||{}).leaf||'');return s&&s!=='N';}).length;
+  const fr=Object.keys(tcState().walks).sort().slice(-4).map(w=>ppFmtS(w)).join(' · ');
+  let h=up+'<div class="tc-ttl" id="sp-r-ttl">🔎 Spot check · '+esc(tcDay(String(i.day||'').slice(0,10)))+'</div>'+
+    '<div class="tc-g">Issued by '+esc(i.by||'—')+' · '+ts.length+' trees · <b>'+ans.filter(x=>x.r).length+' answered</b>'+(ans.some(x=>x.r&&x.r.skip)?(' · '+ans.filter(x=>x.r&&x.r.skip).length+' could not be checked'):'')+'</div>';
+  if(got.length)h+='<table class="tc-tbl" id="sp-r-sum"><tr><th class="tc-l">Of '+got.length+' answered</th><th>Trees</th></tr>'+
+    '<tr><td class="tc-l">New shoots on the whole tree</td><td>'+cnt('canopy','W')+'</td></tr>'+
+    '<tr><td class="tc-l">New shoots on a few branches</td><td>'+cnt('canopy','F')+'</td></tr>'+
+    '<tr><td class="tc-l">No new shoot</td><td>'+cnt('canopy','N')+'</td></tr>'+
+    '<tr><td class="tc-l">From the branch tips</td><td>'+cnt('light','T')+'</td></tr>'+
+    '<tr><td class="tc-l">From the trunk or big branches (water shoots)</td><td>'+(cnt('light','K')+cnt('light','B'))+(cnt('light','B')?(' <small>('+cnt('light','B')+' both)</small>'):'')+'</td></tr>'+
+    '<tr><td class="tc-l">Young leaves damaged</td><td>'+dmg+'</td></tr></table>';
+  h+='<div class="tc-sec">Tree by tree</div><div class="tc-g">Fridays = the stage on the last walks ('+esc(fr)+'): 0 no shoot · 1 new shoot · 2 long tail · 3 open · 4 hard.</div>'+
+    ans.map(x=>{const r=x.r, v=(r&&r.v)||{}, ph=r?spPhotoRow(i,x.t):null;
+      let b='<div class="sp-r" id="sp-r-'+x.t+'"><div class="sp-rh"><b class="sp-rt" onclick="tcTreeOpen(\''+x.t+'\')">'+x.t+'</b><span class="tc-g">'+esc(tcClone(x.t))+' · Fridays '+esc(spFridays(x.t))+'</span>'+
+        (ph?('<button class="tc-back" id="sp-ph-'+x.t+'" onclick="spPhotoGo(\''+i.uuid+'\',\''+x.t+'\')">📷 photos</button>'):'')+'</div>';
+      if(!r)b+='<div class="tc-g">Not checked yet.</div>';
+      else if(r.skip)b+='<div class="tc-note">Marked "cannot check" by '+esc(r.by||'')+' on '+esc(ppFmtS(String(r.at).slice(0,10)))+'.</div>';
+      else b+='<div class="sp-ra"><span><i>1</i>'+esc(spLab(SP_Q1,v.canopy)||'—')+'</span>'+(v.canopy==='N'?'':('<span><i>2</i>'+esc(spLab(SP_Q2,v.light)||'—')+'</span>'))+
+          '<span class="'+((v.leaf&&v.leaf!=='N')?'sp-bad':'')+'"><i>3</i>'+esc(spDmgTxt(v.leaf))+'</span></div>'+
+          (r.row?('<div class="sp-rn">“'+esc(r.row)+'”</div>'):'')+
+          '<div class="tc-g">'+esc(r.by||'—')+' · '+esc(ppFmtS(String(r.at).slice(0,10)))+' '+esc(hm(r.at))+(ph?'':' · no photo')+'</div>';
+      return b+'</div>';}).join('');
+  return h;}
+/** On a tree's own page: every spot check it was in. */
+function spTreeSecHTML(t){
+  const S=tcState(), rows=S.iss.filter(i=>i.chk===SP_CHK&&spIssTrees(i).indexOf(t)>=0).slice().reverse();
+  if(!rows.length)return '';
+  return '<div class="tc-sec">Spot checks</div>'+rows.slice(0,6).map(i=>{const r=spAnsOf(i,t), v=(r&&r.v)||{};
+    return '<div class="tc-row" id="sp-t-'+i.uuid+'"><span><b>'+esc(ppFmtS(String(i.day||'').slice(0,10)))+'</b> · '+(!r?'not checked yet':r.skip?'could not be checked':
+      (esc(spLab(SP_Q1,v.canopy)||'—').toLowerCase()+(v.canopy==='N'?'':(' · '+esc(spLab(SP_Q2,v.light)||'—').toLowerCase()))+' · '+esc(spDmgTxt(v.leaf))+(r.row?(' · “'+esc(r.row)+'”'):'')))+'</span>'+
+      '<button class="tc-back" onclick="spResOpen(\''+i.uuid+'\')">open ›</button></div>';}).join('');}
+
+/* ---------- the crew: one tree ---------- */
+function spReady(c){const v=(c&&c.v)||{}; return !!v.canopy&&(v.canopy==='N'||!!v.light)&&!!v.leaf;}
+function spDmg(code){
+  const c=TCW.cur; if(!c||tcHeld()||!tcTapOk('spd'+code))return;
+  let s=String(c.v.leaf||'');
+  if(code==='N')c.v.leaf=(s==='N')?'':'N';
+  else{ if(s==='N')s=''; s=(s.indexOf(code)>=0)?s.replace(code,''):(s+code); c.v.leaf=SP_Q3.map(o=>o[0]).filter(k=>s.indexOf(k)>=0).join(''); }
+  TCW.err=''; TCW.arm=''; TCW.dirty=true; TCW.leave=false; tcPaint();}
+function spQ1(code){const c=TCW.cur; if(!c||tcHeld()||!tcTapOk('spq1'+code))return; c.v.canopy=code; if(code==='N')c.v.light=''; TCW.err='';TCW.arm='';TCW.dirty=true;TCW.leave=false; tcPaint();}
+function spNote(el){const c=TCW.cur; if(!c||!el)return; c.note=String(el.value||'').slice(0,SP_NOTE_MAX); TCW.dirty=true; TCW.leave=false;}
+async function spPhotoPick(inp,n){
+  const f=inp&&inp.files&&inp.files[0]; if(!f||!TCW.cur)return;
+  const cur=TCW.cur; TCW.pbusy=true; TCW.err=''; TCW.arm=''; TCW.dirty=true; TCW.leave=false; tcPaint();
+  try{const d=await compressPhoto(f); if(TCW.cur===cur){cur['p'+n]=d; cur.pj='';
+      /* review: the two are joined HERE, while SAVE is shut and "Preparing the photo" shows - not on SAVE,
+         where a slow phone showed nothing and a tap on › left the tree in the middle of the save */
+      if(cur.p1&&cur.p2){const j=await spCollage(cur.p1,cur.p2); if(TCW.cur===cur){cur.pj=(j&&j!==cur.p1)?j:'';
+        if(!cur.pj)TCW.err=tcT('The two photos could not be put together: only photo 1 will be sent.','Dua gambar tidak dapat disatukan: hanya gambar 1 akan dihantar.');}}}}
+  catch(e){if(TCW.cur===cur)TCW.err=tcT('The phone could not use that photo. Take it again.','Telefon tidak dapat guna gambar itu. Ambil sekali lagi.');}
+  if(TCW.cur===cur){TCW.pbusy=false;tcPaint();}}
+function spPhotoDrop(n){if(TCW.cur){TCW.cur['p'+n]='';TCW.cur.pj='';TCW.arm='';TCW.err='';TCW.dirty=true;tcPaint();}}
+/** The picture a save sends: the two joined, or the one there is. */
+function spPhotoOut(c){return (c&&(c.pj||c.p1||c.p2))||'';}
+/** The two photos side by side in one picture, numbered 1 and 2, under the photo limit of one Sheet cell. */
+function spCollage(a,b){
+  if(!a||!b)return Promise.resolve(a||b||'');
+  const load=s=>new Promise((res,rej)=>{const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=s;});
+  return Promise.all([load(a),load(b)]).then(([A,B])=>{
+    const ra=(A.width||1)/(A.height||1), rb=(B.width||1)/(B.height||1), gap=6;
+    for(const px of [960,800,640,512,416]){
+      const h=Math.max(1,Math.min(640,Math.floor((px-gap)/(ra+rb)))), wa=Math.max(1,Math.round(h*ra)), wb=Math.max(1,Math.round(h*rb));
+      const cv=document.createElement('canvas'); cv.width=wa+gap+wb; cv.height=h;
+      const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
+      cx.drawImage(A,0,0,wa,h); cx.drawImage(B,wa+gap,0,wb,h);
+      const tag=(x,t)=>{const s=Math.max(18,Math.round(h/14)); cx.fillStyle='rgba(0,0,0,.6)'; cx.fillRect(x+6,6,s*1.6,s*1.4); cx.fillStyle='#fff'; cx.font='bold '+s+'px sans-serif'; cx.fillText(t,x+6+s*0.5,6+s*1.08);};
+      tag(0,'1'); tag(wa+gap,'2');
+      let q=PHOTO_Q_START, out=cv.toDataURL('image/jpeg',q);
+      while(out.length>PHOTO_MAX_CHARS&&q>PHOTO_Q_FLOOR){q=+(q-0.08).toFixed(2); out=cv.toDataURL('image/jpeg',q);}
+      if(out.length<=PHOTO_MAX_CHARS)return out;}
+    return a;}).catch(()=>a);}
+function spPhotoSlotHTML(c,n,en,ms){
+  const p=c['p'+n];
+  return p?('<div class="tc-photo" id="sp-photo-'+n+'-done"><img alt="" src="'+p+'" onclick="showPhoto(TCW.cur.p'+n+',\''+esc(TCW.tree)+'\')"><div>✓ '+n+' · '+tcT(en,ms)+'</div>'+
+      '<button class="tc-back" id="sp-photo-'+n+'-drop" style="margin-left:auto" onclick="spPhotoDrop('+n+')">'+tcT('remove','buang')+'</button></div>')
+    :('<label class="tc-photo" id="sp-photo-'+n+'" for="sp-cam-'+n+'">📷 <div>'+n+' · '+tcT(en,ms)+'</div></label>'+
+      '<input type="file" id="sp-cam-'+n+'" accept="image/*" capture="environment" class="tc-file" onchange="spPhotoPick(this,'+n+')">');}
+function spWalkTreeHTML(c,it,tree){
+  const v=c.v||{}, hb=id=>'<button class="tc-hb'+(TCW.help===id?' tc-on':'')+'" id="tc-hb-'+id+'" onclick="tcHelp(\''+id+'\')">?</button>', hl=id=>TCW.help===id?('<div class="tc-note" id="sp-help-'+id+'">'+esc(tcT(SP_HELP[id][0],SP_HELP[id][1]))+'</div>'):'';
+  let h='<div class="tc-hq"><span class="tc-lab">1 · '+tcT('Where are the new shoots?','Pucuk baru di mana?')+'</span>'+hb('sp1')+'</div>'+hl('sp1')+
+    '<div class="tc-opts" style="grid-template-columns:repeat(3,1fr)">'+SP_Q1.map(o=>'<button class="tc-opt'+(v.canopy===o[0]?' tc-sel':'')+'" id="sp-q1-'+o[0]+'" onclick="spQ1(\''+o[0]+'\')">'+esc(tcT(o[1],o[2]))+'</button>').join('')+'</div>';
+  if(v.canopy!=='N')h+='<div class="tc-hq"><span class="tc-lab">2 · '+tcT('Where do they come from?','Pucuk keluar dari mana?')+'</span>'+hb('sp2')+'</div>'+hl('sp2')+
+    '<div class="tc-opts" style="grid-template-columns:repeat(3,1fr)">'+SP_Q2.map(o=>'<button class="tc-opt'+(v.light===o[0]?' tc-sel':'')+'" id="sp-q2-'+o[0]+'" onclick="tcSet(\'light\',\''+o[0]+'\')">'+esc(tcT(o[1],o[2]))+'</button>').join('')+'</div>';
+  const dm=String(v.leaf||'');
+  h+='<div class="tc-hq"><span class="tc-lab">3 · '+tcT('The young leaves: tap what you see','Daun muda: tekan apa yang nampak')+'</span>'+hb('sp3')+'</div>'+hl('sp3')+
+    '<div class="tc-opts" style="grid-template-columns:repeat(2,1fr)">'+SP_Q3.map(o=>'<button class="tc-opt'+(dm.indexOf(o[0])>=0&&dm!=='N'?' tc-sel tc-bad':'')+'" id="sp-q3-'+o[0]+'" onclick="spDmg(\''+o[0]+'\')">'+esc(tcT(o[1],o[2]))+'</button>').join('')+
+      '<button class="tc-opt'+(dm==='N'?' tc-sel':'')+'" id="sp-q3-N" style="grid-column:1/-1" onclick="spDmg(\'N\')">'+tcT('NO DAMAGE','TIADA KEROSAKAN')+'</button></div>'+
+    '<div class="tc-hq"><span class="tc-lab">'+tcT('What you see (optional)','Apa yang nampak (pilihan)')+'</span></div>'+
+    '<textarea class="sp-note" id="sp-note" maxlength="'+SP_NOTE_MAX+'" rows="2" oninput="spNote(this)" placeholder="'+esc(tcT('e.g. small green insects under the leaves','cth. serangga hijau kecil di bawah daun'))+'">'+esc(c.note||'')+'</textarea>'+
+    '<div class="tc-hq"><span class="tc-lab">4 · '+tcT('Two photos','Dua gambar')+'</span></div>';
+  if(TCW.pbusy)h+='<div class="tc-photo" id="tc-photo-busy">⏳ <div>'+tcT('Preparing the photo…','Menyediakan gambar…')+'<span>'+tcT('SAVE opens when it is ready.','SIMPAN dibuka bila siap.')+'</span></div></div>';
+  else h+=spPhotoSlotHTML(c,1,'The whole tree','Pokok penuh')+spPhotoSlotHTML(c,2,'One shoot, close up','Satu pucuk, dekat');
+  if(!TCW.pbusy&&c.p1&&c.p2&&!c.pj)h+='<div class="tc-note" id="sp-photo-one">'+tcT('The two photos could not be put together: only photo 1 will be sent.','Dua gambar tidak dapat disatukan: hanya gambar 1 akan dihantar.')+'</div>';   // review 2
+  if(!c.p1&&!c.p2&&(c.ph||c.photo))h+='<div class="tc-g" id="sp-photo-had">'+tcT('Photos were already sent for this tree. Take new ones only to replace them.','Gambar pokok ini sudah dihantar. Ambil baru hanya untuk menggantinya.')+'</div>';
+  const ok=spReady(c);
+  h+='<div class="tc-err" id="tc-err">'+esc(TCW.err||'')+'</div>'+
+    '<button class="tc-act" id="tc-save" '+((ok&&!TCW.pbusy)?'':'disabled')+' onclick="tcSave()">'+tcT('SAVE · NEXT TREE','SIMPAN · POKOK SETERUSNYA')+' ›</button>';
+  return h;}

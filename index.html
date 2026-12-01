@@ -3143,6 +3143,26 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
 .ppwk-l{margin-top:8px}
 .pp-short.go{text-decoration:underline;cursor:pointer;font-weight:800}
 .ppflash{outline:3px solid #f2b200;outline-offset:2px;transition:outline-color .4s}
+
+/* v3.109.0 - the spot check */
+.sp-note{width:100%;box-sizing:border-box;border:1.5px solid #cfd6cc;border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;min-height:56px;resize:vertical}
+.sp-r{border:1px solid #dfe4dc;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}
+.sp-rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp-rt{font-size:16px;font-weight:900;color:#1b5e20;cursor:pointer}
+.sp-rh .tc-back{margin-left:auto}
+.sp-ra{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.sp-ra span{background:#f3f6f1;border:1px solid #dfe4dc;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700}
+.sp-ra span i{font-style:normal;display:inline-block;background:#33402f;color:#fff;border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;font-size:11px;margin-right:5px}
+.sp-ra span.sp-bad{background:#fdf1f1;border-color:#e3a5a5;color:#7a1712}
+.sp-rn{font-size:13.5px;color:#33402f;margin:2px 0 4px;font-style:italic}
+/* v3.108.0 - the store check */
+.ckbox{background:#eef4fb;border:2px solid #1f5f8b;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:14px;line-height:1.4}
+.ckh{font-weight:900;font-size:13px;color:#1f5f8b;margin-bottom:4px}
+.cks{font-size:12.5px;color:#4b5a52;margin-top:5px}
+.ckr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #d6e3ef;padding:6px 0}
+.ckgo{background:#1f5f8b;color:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.ckok{color:#1f6b2e;white-space:nowrap}
+.ckbox .ckb{margin-top:8px}
 </style>
 </head>
 <body>
@@ -4866,7 +4886,7 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
      it downloads the new index.html and then re-uses the OLD script from cache: the app
      boots, works, and reports the previous version. That shipped once (v3.33.0, 10 Aug)
      and cost a round of uploads. t_version.js now fails the build on it. -->
-<script src="database.js?v=3.107.0"></script>
-<script src="app.js?v=3.107.0"></script>
+<script src="database.js?v=3.110.0"></script>
+<script src="app.js?v=3.110.0"></script>
 </body>
 </html>
