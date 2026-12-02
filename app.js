@@ -10,7 +10,7 @@
    ===================================================================== */
 
 // ================= config & constants =================
-const APP_VERSION = 'v3.110.0';   // v3.110.0 - 1 Dec 2026 · the yield audit is cut off at the season: only sales days of the open season are audited (the Owner: 'Fruit season already end sometime. The yield audit need to cut off. Drop the yield warning at the dashboard'). Days of a closed season are no longer flagged anywhere (Admin badge, NEEDS YOU, the audit's red strip); the audit page says how many closed-season days it left out. Nothing stored changes. Before: v3.108.0 - Oct · the store check: the Owner asks from a set, the crew answer on KERJA, the Purchaser counts, NEEDS YOU follows it (S1a-S4a; first use: Fert 3 and the 9 grafts)   // v3.107.0   // v3.107.0 - Oct · the programme and the main dashboard: TAKE FROM THE STORE on the crew card, the grafts warning when issuing (P1a), AMBIL BAHAN asks before a second draw (P2a), THIS WEEK above MONTH (P5a), 'short' opens the buy line (P6a); four numbers under NEEDS YOU by phase (D1a), quiet crew by person (D2a), the shed line at harvest only (D3a), the store line for the plan's 30 days (D4a)   // v3.106.0 - Oct · the five rooms: TODAY · FARM · HARVEST & SALES · THE STORE · MONEY & REPORTS, Admin small; one NEEDS YOU list; EXEC SUMMARY, COMPARE, the MONEY fold-outs and FARM TODAY taken away (H1a H2a H3a R4a)   // v3.105.0 - Oct · one rule for each figure: a correction counts on the day the fruit fell (R1a), season = the season-open date, one material price from the opening count (R2a), dumped fruit apart from given free (R3a), one owed balance, kg sold (weighed) vs kg est.   // v3.104.0 - Oct · fix 5 of the speed review: one sync at a time, one more after it, one pull at a time (F1a F2a F3a)   // v3.103.0 - Oct · rain keyed late: a morning the crew was never told to water is not "watering not reported" (L1a L2a)   // v3.102.0 - Oct · fix 4 of the speed review: wait the right time for Google (W1a W2a W3a W4a)   // v3.101.0 - Oct · fix 1 of the speed review: 'Google is busy' as data, a yellow box, one try by itself (B1a B2a B3a)   // v3.100.0 - Oct · Fert 3 added to the plan (S3K, 23 Oct): Yara Mila 12-11-18 750 g + Polysulphate 500 g per tree, potassium to harden layer 1; the grafts skip it. Owner, 19 Oct: 'Help me to add in . I will issue later'. database.js PLAN_2627 only.   // v3.99.0 - THE YOUNG PROGRAMME (the Young Programme sample of 18 Oct 2026; the Owner: 'YP5 . follow the rules of irrigation untill the polybag is off . other ok'). 41 young rounds (YOUNG_PLAN, database.js) read through pqPlan(): The Programme ▸ 🌱 YOUNG (never on MONTH), group 'young' (Okt · Muda 1), named trees x.ygT, lots share the store by those trees, a leaf spray dosed per 20 L knapsack (tanks = knapsacks, ppKs: only the words change). The crew ticks every tree (TICK rows, iss = the set) and answers the insect question (ROW chk YTP -> NEEDS YOU, ✓ SEEN = FIX PSEEN). H2 and PB1 carry ng:1; with PBZ and after, the crew card says LANGKAU the grafts. The polybags follow the watering call until the bag is off. No new kind, no Apps Script step. // v3.98.0 - TREE STAGES (the Tree Stages sample, approved 17 Oct 2026 'All three, as suggested'). One register by stage: NEW PLANTING (the 16 of 14-15 Oct, YOUNG_TREES in database.js, apart from TREE_MASTER: tagged B-067-26..C-044-26, written B-067..C-044), GRAFTED (the nine of 19 Sep), YOUNG, FRUITING. Trees ▸ STAGES: counts, NEEDS YOU, the map, one card a tree with his steps (TOOK / FAILED / NOT SURE from 8 weeks, half cut, cut-through 2 weeks later, cut-back rounds 1-3 when he sees it, MOVE TO YOUNG; DEAD / REPLANTED keeps the number). The check 🌱 Young trees and grafts (YT1) is issued and walked like the census. A cut he issues is on the crew's list. Rows: FIX chk STG, ROW chk YT1 and YTC - no new kind, no Apps Script step. tcIsGraft: a graft he gives up (KEEP) is fruiting again. // v3.97.0 - TWO LEAF LAYERS (17 Oct 2026, the Owner: 'to be safe we have to at least have 2 layers', programme review P1a-P7a 'All three, as suggested'). database.js: five rounds for leaf layer 2 (L2P 16 Nov, S2N 18 Nov - the last nitrogen, L2G 30 Nov, PDW 8 Dec, H2 21 Dec), PB1 to 4 Jan, PBZ planned 14 Jan 2027 (PP_PBZ_PLAN) and every round, job and water stage after it 65 days later with pbz:1; DR6 S17 PD4 W3 and the jobs CO and PR2 fell into Sep 2027 and left this season. app.js: ppPbzShift/ppPbzRow move the pbz:1 rows with the real PBZ day (read from PROGRAMS, not ppSets - no loop); the Gate window is open to 28 Feb (PZ_PLAN_LAST) and its texts say so. Sets already issued never move. Nothing synced changes shape; no Apps Script step. // v3.96.0 - THE GRAFT LIST CORRECTED (17 Oct 2026, the Owner: '9 trees in the note', 'ok proceed'). GRAFT_TREES is now B-031, B-032, B-033, B-034, B-039, B-041, B-053, B-056, B-064 (grafted 19 Sep). A-013, A-023, A-034, A-036, A-061 and B-001 were never grafted: they are ordinary trees again for PBZ, the flush gate, the bud census and the maps. database.js only; nothing synced changes; no Apps Script step.
+const APP_VERSION = 'v3.111.0';   // v3.111.0 - 2 Dec 2026 · a store count is a fresh start (the Store Count sample, Liew's answers 'Count: Q1b Q2b Q3a'). The Purchaser's count now says 'the shelf is X' (note 'COUNT', the mark that survives the Sheet), not 'minus Y': onHand(), the moving average, the month-end value and a set's draws count only rows dated after the newest count or opening row. A store row dated before a count that reaches the counting phone later does not move the shelf; that phone asks (Q2b): ALREADY IN MY COUNT, or IT LEFT / CAME AFTER MY COUNT (posts an ordinary adjustment dated now). The count page reminds him to sync first, it does not sync by itself (Q1b), and lists the cards below zero to count (Q3a); his home says so too. Counts made before this release keep their old meaning. No Apps Script step. Before: v3.110.0 - 1 Dec 2026 · the yield audit is cut off at the season: only sales days of the open season are audited (the Owner: 'Fruit season already end sometime. The yield audit need to cut off. Drop the yield warning at the dashboard'). Days of a closed season are no longer flagged anywhere (Admin badge, NEEDS YOU, the audit's red strip); the audit page says how many closed-season days it left out. Nothing stored changes. Before: v3.108.0 - Oct · the store check: the Owner asks from a set, the crew answer on KERJA, the Purchaser counts, NEEDS YOU follows it (S1a-S4a; first use: Fert 3 and the 9 grafts)   // v3.107.0   // v3.107.0 - Oct · the programme and the main dashboard: TAKE FROM THE STORE on the crew card, the grafts warning when issuing (P1a), AMBIL BAHAN asks before a second draw (P2a), THIS WEEK above MONTH (P5a), 'short' opens the buy line (P6a); four numbers under NEEDS YOU by phase (D1a), quiet crew by person (D2a), the shed line at harvest only (D3a), the store line for the plan's 30 days (D4a)   // v3.106.0 - Oct · the five rooms: TODAY · FARM · HARVEST & SALES · THE STORE · MONEY & REPORTS, Admin small; one NEEDS YOU list; EXEC SUMMARY, COMPARE, the MONEY fold-outs and FARM TODAY taken away (H1a H2a H3a R4a)   // v3.105.0 - Oct · one rule for each figure: a correction counts on the day the fruit fell (R1a), season = the season-open date, one material price from the opening count (R2a), dumped fruit apart from given free (R3a), one owed balance, kg sold (weighed) vs kg est.   // v3.104.0 - Oct · fix 5 of the speed review: one sync at a time, one more after it, one pull at a time (F1a F2a F3a)   // v3.103.0 - Oct · rain keyed late: a morning the crew was never told to water is not "watering not reported" (L1a L2a)   // v3.102.0 - Oct · fix 4 of the speed review: wait the right time for Google (W1a W2a W3a W4a)   // v3.101.0 - Oct · fix 1 of the speed review: 'Google is busy' as data, a yellow box, one try by itself (B1a B2a B3a)   // v3.100.0 - Oct · Fert 3 added to the plan (S3K, 23 Oct): Yara Mila 12-11-18 750 g + Polysulphate 500 g per tree, potassium to harden layer 1; the grafts skip it. Owner, 19 Oct: 'Help me to add in . I will issue later'. database.js PLAN_2627 only.   // v3.99.0 - THE YOUNG PROGRAMME (the Young Programme sample of 18 Oct 2026; the Owner: 'YP5 . follow the rules of irrigation untill the polybag is off . other ok'). 41 young rounds (YOUNG_PLAN, database.js) read through pqPlan(): The Programme ▸ 🌱 YOUNG (never on MONTH), group 'young' (Okt · Muda 1), named trees x.ygT, lots share the store by those trees, a leaf spray dosed per 20 L knapsack (tanks = knapsacks, ppKs: only the words change). The crew ticks every tree (TICK rows, iss = the set) and answers the insect question (ROW chk YTP -> NEEDS YOU, ✓ SEEN = FIX PSEEN). H2 and PB1 carry ng:1; with PBZ and after, the crew card says LANGKAU the grafts. The polybags follow the watering call until the bag is off. No new kind, no Apps Script step. // v3.98.0 - TREE STAGES (the Tree Stages sample, approved 17 Oct 2026 'All three, as suggested'). One register by stage: NEW PLANTING (the 16 of 14-15 Oct, YOUNG_TREES in database.js, apart from TREE_MASTER: tagged B-067-26..C-044-26, written B-067..C-044), GRAFTED (the nine of 19 Sep), YOUNG, FRUITING. Trees ▸ STAGES: counts, NEEDS YOU, the map, one card a tree with his steps (TOOK / FAILED / NOT SURE from 8 weeks, half cut, cut-through 2 weeks later, cut-back rounds 1-3 when he sees it, MOVE TO YOUNG; DEAD / REPLANTED keeps the number). The check 🌱 Young trees and grafts (YT1) is issued and walked like the census. A cut he issues is on the crew's list. Rows: FIX chk STG, ROW chk YT1 and YTC - no new kind, no Apps Script step. tcIsGraft: a graft he gives up (KEEP) is fruiting again. // v3.97.0 - TWO LEAF LAYERS (17 Oct 2026, the Owner: 'to be safe we have to at least have 2 layers', programme review P1a-P7a 'All three, as suggested'). database.js: five rounds for leaf layer 2 (L2P 16 Nov, S2N 18 Nov - the last nitrogen, L2G 30 Nov, PDW 8 Dec, H2 21 Dec), PB1 to 4 Jan, PBZ planned 14 Jan 2027 (PP_PBZ_PLAN) and every round, job and water stage after it 65 days later with pbz:1; DR6 S17 PD4 W3 and the jobs CO and PR2 fell into Sep 2027 and left this season. app.js: ppPbzShift/ppPbzRow move the pbz:1 rows with the real PBZ day (read from PROGRAMS, not ppSets - no loop); the Gate window is open to 28 Feb (PZ_PLAN_LAST) and its texts say so. Sets already issued never move. Nothing synced changes shape; no Apps Script step. // v3.96.0 - THE GRAFT LIST CORRECTED (17 Oct 2026, the Owner: '9 trees in the note', 'ok proceed'). GRAFT_TREES is now B-031, B-032, B-033, B-034, B-039, B-041, B-053, B-056, B-064 (grafted 19 Sep). A-013, A-023, A-034, A-036, A-061 and B-001 were never grafted: they are ordinary trees again for PBZ, the flush gate, the bud census and the maps. database.js only; nothing synced changes; no Apps Script step.
 // v3.95.0 - SET UP THIS PHONE (16 Oct 2026, sample "ok" = S1a-S4a). A new phone gets its Sync URL BEFORE anyone logs in: the login pad shows SET UP THIS PHONE while the phone has no Sync URL (a set-up phone keeps the pad, with a small link to set it up again); phone name + Sync URL with a PASTE button; the address is checked (the app link and a cut-off address are refused in plain words) and the Sheet is asked for the staff list, so the staff member's own key works the first time, without the Worker 1 sample key. The logged-in setup (EDIT) gets the same check (an empty box stays allowed for a practice phone). A reply that is not data says 'Wrong Sync URL' with FIX THE SYNC URL on the Sync screen, not the browser's words. An iPhone not opened from the Home Screen is shown once how to add it. App files only; database.js unchanged; no Apps Script. Before: v3.94.0 - THE SHED COUNT (11 Oct 2026, sample 2 "ok" = S1a-S5a, on the Owner's 21 Aug decisions). Harvest > THE SHED gets COUNT THE SHED (the field crew, the Gate, the Owner): count first, one number per clone, then the record; a shortfall is written off as a loss at the shed (oldest fruit first, valued for the Owner at the clone's usual weight x the day's rate); more than the record is only flagged. KIRA STOR on the crew's KERJA list while fruit stands; Command says when last night went uncounted, and what a count found. Fruit older than 3 days is marked OLD. Stored on the ration road the Sheet already takes (reason COUNT): app files only, no Apps Script. Before: v3.93.0 - KG PER FRUIT AT THE SCALE (11 Oct 2026, sample "ok" = K1a-K5a). Each basket's average fruit is checked against its grade on the weigh step: a basket that does not fit STOPS, with COUNT AGAIN, CHANGE TO GRADE x, or THE COUNT IS RIGHT (two taps, the basket is marked with the name); heavier than the grade stops too; under 0.6 kg or over 4 kg a fruit is refused (count again). The bands are the farm's own (MK A >= 1.5, B 1.2-1.5, C < 1.2). A kept basket shows on the invoice, on the Gate's verify card and on Command. The check rides inside the load's lines: app files only, no Apps Script. Before: v3.92.0 - OWED TO THE FARM, the receivable door (11 Oct 2026, sample "ok" = C1a-C8a). Each credit merchant has a credit line the Owner sets (RETAILERS CreditLineRM): inside it the Gate releases a load ON ACCOUNT with no key; past it, the Owner's 6-digit key as before. RECEIVE PAYMENT keys the money in (CREDIT_TOPUP with pay_how CASH/BANK/CHQ and pay_ref), with its WhatsApp receipt and the new balance; the Owner cancels a wrong one with a counter-row (pay_how CANCEL, pay_of). Payments pay the oldest invoice first: the statement (TOTAL NOW PAYABLE), the days of the oldest unpaid invoice, red after 14 days. MONEY opens with OWED TO THE FARM; Command has one line. Balances are this season's (opening keyed on the merchant: owed or paid ahead). Needs Apps Script v3.92.0. Before: v3.91.0 - THE BUD CENSUS, CE2 (11 Oct 2026). A tree check like CE1: the crew taps MANY · A FEW · LEAF FLUSH · NOTHING on each tree (grafts left out); each lot is due 35 days after its own PBZ. Trees ▸ BUDS: per lot what was found, the % fruiting against 80 % (amber) and 50 % (red, a warning only), CONFIRM each lot, a map to switch any tree between FRUITING and NO FRUIT, and a second look (CE2B) 14 days later on the leaf-flush and nothing trees. From the first flowering set every round is for a group: flower, bloom, fruit and harvest rounds for the fruiting trees, trunk Aliette, weeding and after-harvest rounds for all; tanks and per-tree amounts follow the confirmed lots (TO BUY, the issue screen, the store draw), and the crew's card lists the trees to SKIP with a map. Stored on rows the Sheet already takes (ISS ROW FIX STOP on TREE_CHECKS) and one PROGRAMS record; NO Apps Script change. Before: v3.90.0 - LABOUR PAY, EACH PERSON HIS WAY (11 Oct 2026). RECORD ▸ WORKERS gives each name its pay: full-time (RM a month + RM a day, first and last day), day only (RM a day) or supervisor (keys the reports, not ticked, not in the durian labour); one oil-palm RM a man-day for people keyed as a number. A named person's day counts once a calendar day; the allowance is a fixed line for the month. A set's TANDA SIAP ticks the names. RECORD ▸ PAY lists the month, one line a person; MONEY, Labour & the rate and Command use the same pay from season 2026/27 (the months before keep the old RM an hour); the Gate sees the total. App files only. Before: v3.89.0 - THE HOSE MAP (11 Oct 2026). Trees ▸ FOLLOW-UP ▸ HOSE draws each lot with a tree off the hose on the Sugut Farm Map, like the shade map: blue on the hose, red no hose, yellow the crew says the water reaches, purple ring a graft; dashed lines suggest new hose, run by run with metres (the shortest joins from the trees on the hose, straight tree to tree); tap a tree for the nearest one with hose, tap a run to see it alone; ⬇ SAVE MAP PICTURE (phone: share sheet; laptop: a file). The crew's HO1 card has the same map in Bahasa: tap a red tree to tick it. Nothing new is stored; app files only. Before: v3.88.0 - THE CANKER PHOTO AND THE ALIETTE MIX (11 Oct 2026). A 📷 PHOTO button on each saved tree of a canker round and on each round of a tree card; the photo opens with ⬇ SAVE PHOTO (a phone: the share sheet; a laptop: a file), and SAVE ALL the photos of a round (a phone: the share sheet; a laptop: one .zip). The Aliette is counted by the mix MADE: no litres on each tree; the crew keys the litres of mix on TANDA SIAP and the store takes 25 g a litre; 1 L brushes about 5 trees, so a new round plans 5 g a tree. App files only. Before: v3.87.0 - THE EMPTY DOSE BOX AND A JOB'S PLAN (10 Oct 2026). A product the Owner ADDS to a mix comes in with an empty dose box: the app never guesses a dose, and nothing goes out while an added product has none ("Type the dose of …, or take it out with ✕."); SWAP is as before. A planned job gets CHANGE THE PLAN · DO NOT ISSUE YET: the days, the people, the days of work (man-days = people × days) and what is counted; a new first day in another month moves it to that month; PUT THE WORKBOOK'S PLAN BACK in two taps. App files only, no script change. Before: v3.86.0 - TREE FOLLOW-UP (8 Oct 2026): canker until cured, oil-palm shade, the hose. Trees ▸ FOLLOW-UP (a fifth tab) lists the canker trees (census, and any he adds), the rounds of Aliette 25 g in 1 L (a set of the Programme for the named trees: the crew saves each tree - scraped, brushed, how it looks, the litres, a photo - and the store takes 25 g a litre), due on day 7 and late after day 10; a tree the crew calls DRY waits for his CURED. The shaded trees on the Sugut Farm Map with the oil palms near them, his decision per tree (trim, fell, leave, not palm) and a shade job with the tree list; the sunlight is asked again after the work. HO1 gets the census trees off the hose as a tick list; his CONFIRM is the hose word of v3.85.0. Six more row kinds on the tree road (CKR CKD SHD SHT SHL HOT): the Apps Script must be v3.86.0. Before: v3.85.0 - GATE 1 AND THE PBZ TICK LIST (8 Oct 2026). No fixed date: Trees ▸ GATE 1 reads the Owner's three conditions for each lot - two new layers of leaf, counted from the Friday walks; the second layer hard and mature; a dry spell on the farm gauge (under 1 mm a day; 7 days can start, 10 best) - proposes, and HE presses PASS, NOT YET or GATE 2. PBZ is issued only for lots he passed; the crew ticks each tree on the PBZ set and reports a lot done only when every tree is ticked or marked NOT SPRAYED; the wash-off card names the trees and can spray only those again; once a lot is done the 7-day water HOLD is offered and the crew is asked about the leaf every day for 7 days. Four new row kinds on the tree road: the Apps Script goes to v3.85.0. // v3.84.0 - THE TREE CHECK, FIVE FIXES found while the SOP was written (6 Oct 2026): 'cannot check this tree' takes TWO taps and says the keyed answers will be dropped; the lot page NAMES the trees that could not be checked, to tap and put right; the flush % of a lot only PARTLY WALKED is grey and striped, never green; the four SIGNS (canker, borer, dieback, standing water) are compared on a reference tree, on the staff phone and on the Owner's page; EVERY way out of a half-keyed tree warns once (Home, Sync, the tabs at the top). App files only; database.js unchanged; nothing that is synced changes. // v3.83.0 - THE PROGRAMME, CHOSEN HIS WAY: ＋ ADD A PRODUCT is a picker (by name or ingredient, by type); SWAP on every product (same ingredient, similar, the rest of its type); a set starts from the plan, this season, last season or ★ MINE (a mix saved under his own name); USE ANOTHER MIX on a planned round; what a set is for, its stage and a line for the crew on the issue screen; CHANGE THE PLAN of a planned round without issuing it; one ＋ NEW button at the top of the month (leaf spray, drench, fertiliser, job), and a new job on one screen. App files only; database.js unchanged. // v3.82.0 - ONE WORK LIST: the jobs with no material from the workbook on the month page, issued like sets (October · Job 3); the crew has ONE tile, KERJA, with every set, job and tree check on one list and one TANDA SIAP form (day, lot, lot finished?, count, names + a number, hours); undo the same day with a reason; RECORD is the work record (by day, by job with plan against done, workers), with a day rate and a rate of its own per job, by day or by piece. Taken out: the crew's Program tile, the general-task box, ASSIGN WORK and the Owner's Daily Ops tile. App files only. // v3.81.0 - RAIN ON THE SPRAY CARD: the farm gauge on every leaf spray, a warning when rain is keyed for today, "finished morning / afternoon" on TANDA SIAP, and POSSIBLE WASH-OFF to the Owner (spray again as Set 2b, or no need). App files only. // v3.80.0 - USE THE OLD STOCK FIRST: under a product that is short, the issue screen shows the store cards with the same or a similar ingredient; the To Buy list says what the shelf holds. App files only. // v3.79.1 - THE FRIDAY FLUSH HAS FIVE ANSWERS (the Owner's leaf cycle, 5 Oct 2026: new shoot, long tail, leaf spacing, mature). App files only. // v3.79.0 - THE TREE SURVEY, WITH THE GUIDE FOR THE GROUND STAFF. The Owner, 4 Oct 2026: 'the census sheet no yet done' ... 'census will be done by the ground staff, but guided need to show them'. One screen per tree: the health census (leaf colour, canopy, sunlight, does the hose reach, and canker / borer / dieback / standing water tapped only when seen) and the Friday flush check (one tap a tree). A check reaches the crew only when the Owner ISSUES it: lots and day; the flush returns every 7 days until he stops it. The crew find it in their Program tile and on the home screen; before the first check each staff member does the practice (10 cards, then 5 pictures, 4 right). Every question has a '?' with a drawing; NOT SURE and a photo send the question to the Owner. The Owner has a new tile, Trees: SURVEY (by lot, sick, no hose, NOT SURE answers, PBZ yes / no proposed with the nine grafts locked to NO), FLUSH (% hardened by lot against the 80 % line) and ISSUE & WALK (issue, stop, practice record, his reference trees, his own walk). The rows are an append-only log on their OWN road: payload key `treechecks`, tab TREE_CHECKS, a row cursor on the way down, so the Apps Script must be v3.79.0. They are kept in the kv store (one entry per row), so the IndexedDB version does not move.
 // v3.78.0 - THE WATERING CALL. The Owner, 3 Oct 2026: 'weather key in by ground staff. i need the dry alert (no rain) for staff to on irrigation and wet alert for no irrigation.' He approved the sample with every number as suggested. Each morning, once yesterday's gauge is keyed, the crew's home screen says SIRAM HARI INI or TAK PERLU SIRAM: WET when yesterday was 8 mm or more or the last 3 days 25 mm or more, DRY on every other morning with the dry mornings counted (red from day 3, the Owner told at day 5), no call until the gauge is keyed. The Owner's water order - litres per tree, HOLD until a date, OFF - is a NEW shared setting `waterorder`, so the Apps Script must be v3.78.0. SUDAH SIRAM is one TASK_DONE row per lot with kind WATER on the road the work reports already use; it carries no people or hours and the labour roll-up passes over it. The manual Sunny / Rainy switch on the Weather page is replaced by the call: WEATHER stays SUNNY for the old engine. A setting the Sheet side does not know yet stays queued instead of being marked sent. Farm gauge only, never JPS.
 // v3.77.0 - ONE DOOR, AND THE PROGRAMME BY MONTH. The Owner, the evening v3.76.0 went live: 'i just found that is repeated button of similar function for programme', then 'reorganize the programme . show me which suppose i use and extra i would like to deleted . i cant see what is the programme by month'. He was right on both. (1) TWO DOORS ISSUED A SET: v3.76.0 isolated the old PROGRAMS engine and left the older Program Builder (AGRO_DRAFTS, v3.13) fully live - he issued the plan's own drench and fertiliser through it that night and both sat 'waiting for the Sandakan Purchaser to allocate a brand'. (2) THE MONTH WAS THE FOURTH TAB and a row said '6 products'. *** THE PROGRAMME now opens on MONTH for the Owner: three tabs (MONTH, TO BUY, RECORD), an amber NEEDS YOU box above them, twelve month buttons with done counts, every set with its mix on the page (NAMES ONLY folds it), ALL MONTHS, PRINT THIS MONTH (#ppprint, body.printing-pp). TODAY and COMING are folded in. The Purchaser keeps COMING and DONE; his buy list is THE STORE ▸ BUY only. *** CLOSED, ROUTES ONLY, NOTHING ERASED: Agronomist ▸ PROGRAM BUILDER with its crew cards and home bar; THE STORE ▸ AI ➔ BRAND, the old buy queue, RECEIVE AGAINST THE BUY LIST (it only ever listed that queue) and PROGRAMME CHECK; the August set list and FILL FROM THE PLAN on STOCK OUT; REPORTS ▸ PLAN vs DONE (the tab is WHAT WAS APPLIED now). myDirectives / overdueDirectives / unallocatedSlots / procureNeeds / directiveCardsHTML answer 'nothing' at the source, so every badge and list that read them is quiet without being rewritten; the Command tile's LATE counts overdue issued sets (ppOverdue). The Agronomist tile is WEATHER. Closing a programme also closes any Builder directive left open (ppCloseDrafts). *** A FAULT OF v3.76.0, FOUND BEFORE IT BIT: ppFileDone writes crew and hours on every lot's rows under one replyId, and the Sheet has no man-hours column for STOCK_OUT, so labourRows() read a three-lot set of 2 people x 5 h as 30 man-hours in the month ledger while the Programme's own DONE read 10. labourRows() now splits crew x hours across the lots of one reply by their tree counts whenever the rows carry no manHours of their own; rows filed before this release read right too. No Apps Script change. Original v3.76.0 note follows. // v3.76.0 - THE PROGRAMME: THE PLAN STAYS A PLAN, A SET IS ISSUED. The Owner, 2 Oct 2026, with last season's workbook and the 2026/27 one side by side: 'i have no idea what is the code on the set ... the past season still no yet close and the new programme are planing in the sheet but the material will be change due to weather.' Built from the tappable sample he approved (v3). The 57 rounds of the 2026/27 workbook are the PLAN: grey, no number, never overdue, his eyes only. A round becomes work when he ISSUES it, with the day, tanks, lots and mix as he wants them that day and a reason when they differ; that is when it takes its name, the next number in that month (October · Set 1, October · Fert 1). An issued set travels to every phone as one PROGRAMS record changed in place, with a rev so the newest change wins. The crew, in Bahasa: TANDA SIAP (day, tanks, lots, people, hours - the store is drawn for the tanks used) and TAK JADI HARI INI (a reason and the new day; the Owner is told). The Owner: MOVE, CHANGE THE MIX, SKIP, ADD A SET, RECORD AS DONE for any day this season. Short products are highlighted TO BUY: issued sets go to the Purchaser at once, planned rounds when the Owner presses SEND. MONTH shows done, current and planned on one page, and last season read only. Last season's three open sets are closed as Programme 26 shows them, with no stock row and no cost change. The old screen, CONFIRM COMPLETION and the plan editor read last season's records only and are no longer reachable from the Programme. NEEDS Apps Script v3.76.0 (PROGRAMS gains rev+x and newest-wins; STOCK_OUT gains SetId/PhaseId/ReplyId both ways; settings gains buyask). Proof: test_v3760.js, test_v3760_e2e.js, test_gs376.js.
@@ -209,6 +209,26 @@ function openingOf(pid){
     if(!e||e.pid!==+pid||!isOpening(e))continue;
     if(!best||String(e.dt||'')>String(best.dt||''))best=e;}
   return best;}
+/* v3.111.0 · A COUNT IS A FRESH START. 19 Nov 2026: Liew counted Vitanica 0 ml at 2:01 pm while
+   his phone still said 3,998 - the crew's TANDA SIAP for that day (2,000 ml, dated 12:00) had not
+   reached it. The count was saved as 'minus 3,998', the crew's row arrived at 4:10 pm and took
+   2,000 ml off AGAIN: the shelf read -2,000 with nothing missing. From this release a person's
+   count is a reset, exactly like the opening row: shelf = counted + only rows dated after it.
+   The mark is the note 'COUNT' (`fresh` rides only on the phone that wrote it - the Sheet keeps the
+   note, not the flag). Counts made before v3.111.0 have no such note and keep their old meaning. */
+function isFreshCount(e){
+  if(!e||e.type!=='STOCK_ADJUST'||isOpening(e))return false;
+  if(e.fresh)return true;
+  return /^COUNT( · |$)/.test(String(e.note||''));}
+function isReset(e){return isOpening(e)||isFreshCount(e);}
+/** The newest reset (opening row or count) for a product, or null. */
+function resetOf(pid){
+  let best=null;
+  for(const e of EVENTS){
+    if(!e||e.pid!==+pid||!isReset(e))continue;
+    if(!best||String(e.dt||'')>=String(best.dt||''))best=e;}
+  return best;}
+let CNT_SEEN={};   // v3.111.0 - this phone's own counts: pid -> {cu, dt, from, seen:[uuid], ans:{uuid:'in'|'off'}}
 function openingSeasonOf(e){
   const m=String(e.note||'').match(/^OPENING\s+(\S+)/i);
   return e.opening||(m?m[1]:'');}
@@ -307,6 +327,7 @@ async function initStore(){
     /* v3.74.0 — the season and the opening-count draft, read before anything counts fruit */
     const sn=kv.find(x=>x.k==='season'); if(sn&&sn.v&&typeof sn.v==='object'&&sn.v.cur) SEASON=sn.v;
     const oc=kv.find(x=>x.k==='opencount'); if(oc&&oc.v&&typeof oc.v==='object') OPEN_COUNT=oc.v;
+    const cnS=kv.find(x=>x.k==='cntseen'); if(cnS&&cnS.v&&typeof cnS.v==='object') CNT_SEEN=cnS.v;   // v3.111.0
     const lp=kv.find(x=>x.k==='lastlpt'); if(lp&&lp.v&&typeof lp.v==='object') LAST_LPT=lp.v;
     /* v3.78.0 — the manual Sunny / Rainy switch is gone (the gauge makes the call now). A phone
        that was left on RAINY would have no way back, so the stored value is no longer read. */
@@ -1913,7 +1934,7 @@ function renderHub(){
   $('hub-name').textContent=(CFG&&CFG.worker)||'—';
   $('hub-role').textContent=tr('role_'+myRole(),ROLE_LABEL[myRole()]||myRole());
   $('hub-dev').innerHTML=((CFG&&CFG.device)||'—')+'<br>'+APP_VERSION;
-  {const hn=$('hubneed'); if(hn)hn.innerHTML=(myRole()==='OWNER')?needHomeHTML():(myRole()==='PURCHASER'?(()=>{try{return ckStoreHTML();}catch(e){return '';}})():'');}   // v3.106.0 H2a · v3.108.0 S2a the Purchaser's store check
+  {const hn=$('hubneed'); if(hn)hn.innerHTML=(myRole()==='OWNER')?needHomeHTML():(myRole()==='PURCHASER'?(()=>{let h='';try{h+=cntHomeHTML();}catch(e){} try{h+=ckStoreHTML();}catch(e){} return h;})():'');}   // v3.106.0 H2a · v3.108.0 S2a the Purchaser's store check
   const HT=homeTiles();
   $('hubtiles').innerHTML=HT.map((k,ix)=>{
     const m=MODULES[k];if(!m)return '';
@@ -4382,14 +4403,14 @@ function adjOf(pid){return EVENTS.filter(e=>e.type==='STOCK_ADJUST'&&e.pid===+pi
    OPENING COUNT above: the seed constant and everything dated before the count stop
    counting; a product with no opening row keeps the rule it always had. */
 function onHand(p){
-  const o=openingOf(p.id);
+  const o=resetOf(p.id);   // v3.111.0 - the newest count or opening row
   if(!o)return +(((p.stock||0)-usedOf(p.id)+recvOf(p.id)+adjOf(p.id)).toFixed(4));
   let q=+o.counted||0; const cut=String(o.dt||'');
   for(const e of EVENTS){
     if(!e||e.pid!==+p.id||e===o||String(e.dt||'')<=cut)continue;
     if(e.type==='STOCK_OUT')q-=(+e.qty||0);
     else if(e.type==='STOCK_IN')q+=(+e.qty||0);
-    else if(e.type==='STOCK_ADJUST')q+=isOpening(e)?0:(+e.delta||0);}
+    else if(e.type==='STOCK_ADJUST')q+=isReset(e)?0:(+e.delta||0);}
   return +q.toFixed(4);}
 function valueOf(p){return onHand(p)*(seasonFrom()?storeAvg(p.id):(p.cpu||0));}   // v3.105.0 R2a - at the average on the shelf
 function isLow(p){return onHand(p)<(p.min_stock_threshold||0);}
@@ -5239,7 +5260,8 @@ function stOpen(){
   if(typeof csClose==='function')csClose();   // never both pages at once
   ST_OPEN=true;
   try{ if(typeof renderStOpts==='function')renderStOpts();
-       if(typeof renderStRecent==='function')renderStRecent(); }catch(e){}
+       if(typeof renderStRecent==='function')renderStRecent();
+       if(typeof renderStTop==='function')renderStTop(); }catch(e){}   // v3.111.0
   s.style.display=''; s.classList.remove('m3-hide');
   if(h)h.classList.add('m3-hide');
   if(bar)bar.classList.add('m3-hide');
@@ -5740,6 +5762,7 @@ function renderStock(){
      store-wide count they cannot post. */
   const cs=$('cs-open'); if(cs)cs.style.display=roleAllows('stocktake')?'':'none';
   const st=$('st-open'); if(st)st.style.display=roleAllows('stocktake')?'':'none';
+  {const lb=$('st-latebar'); if(lb){let h=''; try{h=roleAllows('stocktake')?cntHomeHTML():'';}catch(e){} lb.innerHTML=h;}}   // v3.111.0
   const sm=$('stmt-open'); if(sm)sm.style.display=roleAllows('invcc')?'':'none';
   /* v3.74.0 — the opening count, offered while a season is open and its count is not yet
      confirmed; afterwards the button goes quiet and the page says so if reached. */
@@ -6108,27 +6131,39 @@ function onStProd(){const p=prodById($('st-prod').value);
 function onStCalc(){const p=prodById($('st-prod').value);const box=$('st-var');
   if(!p||$('st-count').value===''){box.className='varbox';box.textContent='Enter the counted quantity to see the variance.';return;}
   const sys=onHand(p), cnt=+$('st-count').value||0, d=cnt-sys, v=d*(p.cpu||0);
-  if(Math.abs(d)<1e-9){box.className='varbox ok';box.textContent='✓ Physical count matches the system exactly — no adjustment needed.';return;}
+  if(Math.abs(d)<1e-9){box.className='varbox ok';box.textContent='✓ Your count is the same as the app. Save it: the shelf starts fresh from now.';return;}   // v3.111.0
   box.className='varbox '+(d<0?'bad':'ok');
-  box.innerHTML=(d<0?'SHORTAGE / SPILLAGE':'SURPLUS FOUND')+': <b>'+nf(Math.abs(d))+' '+esc(p.unit)+'</b> ('+nf(Math.abs(toCont(p,d)))+' '+esc(p.container)+')<br>Value impact <b>'+(d<0?'− ':'+ ')+rm(Math.abs(v))+'</b>';}
+  box.innerHTML=(d<0?'SHORTAGE / SPILLAGE':'SURPLUS FOUND')+': <b>'+nf(Math.abs(d))+' '+esc(p.unit)+'</b> ('+nf(Math.abs(toCont(p,d)))+' '+esc(p.container)+')<br>Value impact <b>'+(d<0?'− ':'+ ')+rm(Math.abs(v))+'</b><br><span class="small">From now the shelf = your count.</span>';}
 async function submitStockTake(){
   const err=$('st-err');err.textContent='';
   const p=prodById($('st-prod').value); if(!p){err.textContent='Pick the product you counted.';return;}
   if($('st-count').value===''){err.textContent='Enter the physical count.';return;}
   const cnt=+$('st-count').value; if(!(cnt>=0)){err.textContent='Physical count cannot be negative.';return;}
-  const sys=onHand(p), d=+(cnt-sys).toFixed(4);
-  if(Math.abs(d)<1e-9){ if(await ckSame(p,sys)){toast('✓ Count matches the app — store check done for '+p.name);refreshInventoryViews();return;}   // v3.108.0 S2a
-    toast('Count matches the system — nothing to adjust');return;}
+  const sys=onHand(p), d=+(cnt-sys).toFixed(4), prev=resetOf(p.id);
+  /* v3.111.0 - a count the same as the app is saved too: it is a fresh start like any other */
+  if(Math.abs(d)<1e-9){ const ck=await ckSame(p,sys,prev);   // v3.108.0 S2a
+    if(!ck)await cntPost(p,cnt,sys,0,prev);
+    if($('st-note'))$('st-note').value=''; if($('st-count'))$('st-count').value='';
+    toast(ck?('✓ Count matches the app — store check done for '+p.name):('✓ Count saved for '+p.name+' — the same as the app'));
+    refreshInventoryViews();
+    try{if(ck&&typeof ckList==='function'&&ckList().length){ppTouch();if(typeof NEED_MEMO!=='undefined')NEED_MEMO=null;}}catch(e){}
+    return;}
   const v=+(d*(p.cpu||0)).toFixed(2);
-  if(!confirm('Post stock-take adjustment?\n\n'+p.name+'\nSystem '+nf(sys)+' '+p.unit+' → counted '+nf(cnt)+' '+p.unit+
-    '\nVariance '+(d<0?'':'+')+nf(d)+' '+p.unit+'  ('+(v<0?'-':'+')+'RM '+Math.abs(v).toFixed(2)+')'))return;
-  await persistEvent({uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
-    counted:cnt,before:sys,delta:d,qty:Math.abs(d),unit:p.unit,cost:v,note:$('st-note').value.trim(),
-    worker:CFG.worker,device:CFG.device,synced:false});
+  if(!confirm('Save this count?\n\n'+p.name+'\nApp says '+nf(sys)+' '+p.unit+' → you counted '+nf(cnt)+' '+p.unit+
+    '\nDifference '+(d<0?'':'+')+nf(d)+' '+p.unit+'  ('+(v<0?'-':'+')+'RM '+Math.abs(v).toFixed(2)+')'+
+    '\n\nFrom now the shelf = '+nf(cnt)+' '+p.unit+'. A store row dated before now that reaches this phone later will not change it until you answer it.'))return;
+  await cntPost(p,cnt,sys,d,prev);
   $('st-count').value='';$('st-note').value='';
-  toast('✓ Adjustment posted for '+p.name);
+  toast('✓ Count saved for '+p.name);
   refreshInventoryViews();
   try{if(typeof ckList==='function'&&ckList().length){ppTouch();if(typeof NEED_MEMO!=='undefined')NEED_MEMO=null;}}catch(e){}}   // v3.108.0 - the store check sees the count
+/** v3.111.0 - one count row: 'the shelf is X from now'. */
+async function cntPost(p,cnt,sys,d,prev){
+  const n=($('st-note')&&$('st-note').value.trim())||'';
+  const row={uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
+    counted:cnt,before:sys,delta:d,qty:Math.abs(d),unit:p.unit,cost:+(d*(p.cpu||0)).toFixed(2),
+    note:'COUNT'+(n?(' · '+n):''),fresh:1,worker:CFG.worker,device:CFG.device,synced:false};
+  await persistEvent(row); cntRemember(p,row,prev); return row;}
 function renderStRecent(){
   const box=$('st-recent');if(!box)return;
   const rows=[...stock_adjust_ledger].reverse().slice(0,8);
@@ -6138,12 +6173,105 @@ function renderStRecent(){
     (a.variance<0?'':'+')+nf(a.variance)+' '+esc(a.unit)+'<br><span class="small">'+rm(a.varianceValue)+'</span></span></div>').join(''))
     :'';}
 
+/* ======================================================================================
+   v3.111.0 · ARRIVED AFTER YOUR COUNT  (Liew, Q2b: 'ask me every time before it counts')
+   ======================================================================================
+   At the moment of a count this phone remembers every store row of that card it held, dated
+   after the card's last fresh start and up to the count (CNT_SEEN, kv 'cntseen' - this phone
+   only, never synced). A row dated inside that window that is NOT on the list reached the phone
+   after the count: the crew's TANDA SIAP synced late, a delivery keyed with an earlier date.
+   The shelf ignores it (it is dated before the count). The counting phone asks:
+     ✓ ALREADY IN MY COUNT  - nothing is written; the question goes away.
+     IT LEFT / CAME AFTER MY COUNT - an ordinary STOCK_ADJUST dated now carries it, so every
+       phone moves the shelf the same way.
+   The Owner's void or edit of a store row is dated when he makes it, so it still moves the shelf.
+   ====================================================================================== */
+function cntIsStock(e){return !!e&&(e.type==='STOCK_OUT'||e.type==='STOCK_IN'||e.type==='STOCK_ADJUST');}
+function cntSave(){try{if(typeof db!=='undefined'&&db)put('kv',{k:'cntseen',v:CNT_SEEN});}catch(e){}}
+function cntRemember(p,row,prev){
+  const from=prev?String(prev.dt||''):'', to=String(row.dt||''), seen=[];
+  EVENTS.forEach(e=>{ if(!cntIsStock(e)||+e.pid!==+p.id||e.uuid===row.uuid)return;
+    const d=String(e.dt||''); if(d>from&&d<=to)seen.push(String(e.uuid));});
+  CNT_SEEN[p.id]={cu:String(row.uuid),dt:to,from:from,seen:seen,ans:{}}; cntSave();}
+function cntSigned(e){return e.type==='STOCK_OUT'?-(+e.qty||0):(e.type==='STOCK_IN'?(+e.qty||0):(+e.delta||0));}
+function cntLabel(e){
+  if(e.type==='STOCK_OUT')return (e.progSet?String(e.progSet):'Stock out')+(e.worker?(' · '+e.worker):'');
+  if(e.type==='STOCK_IN')return 'Stock in'+(e.ref?(' · '+e.ref):'')+(e.supplier?(' · '+e.supplier):'')+(e.worker?(' · '+e.worker):'');
+  return String(e.note||'Adjustment').slice(0,70)+(e.worker?(' · '+e.worker):'');}
+let CNT_LAST=[];
+function cntLate(){
+  const out=[]; let dirty=false;
+  Object.keys(CNT_SEEN).forEach(pid=>{
+    const c=CNT_SEEN[pid], r=resetOf(pid);
+    if(!c||!Array.isArray(c.seen)){delete CNT_SEEN[pid];dirty=true;return;}
+    if(!r||String(r.uuid)!==String(c.cu)){ if(r&&String(r.dt||'')>=String(c.dt||'')){delete CNT_SEEN[pid];dirty=true;} return;}   // a newer count or opening row answers everything before it
+    const p=prodById(pid), seen={}, g={}; c.seen.forEach(u=>{seen[u]=1;}); c.ans=c.ans||{};
+    EVENTS.forEach(e=>{ if(!cntIsStock(e)||+e.pid!==+pid||isReset(e))return;
+      const d=String(e.dt||''), u=String(e.uuid); if(d<=String(c.from||'')||d>String(c.dt||'')||seen[u]||c.ans[u])return;
+      const k=e.type+'|'+(e.progSet||e.progId||e.set||e.ref||u)+'|'+d.slice(0,10);
+      const x=g[k]||(g[k]={pid:+pid,p:p,type:e.type,dt:d,label:cntLabel(e),lots:[],uuids:[],q:0,unit:e.unit||(p?p.unit:'')});
+      const sq=cntSigned(e); x.uuids.push(u); x.q=+(x.q+sq).toFixed(4);
+      if(e.lot)x.lots.push('Lot '+e.lot+' '+ppQty(Math.abs(sq),x.unit)); if(d<x.dt)x.dt=d;});
+    Object.keys(g).forEach(k=>{const x=g[k]; if(Math.abs(x.q)>1e-9)out.push(x); else {x.uuids.forEach(u=>{c.ans[u]='in';});dirty=true;}});});
+  if(dirty)cntSave();
+  out.sort((a,b)=>String(a.dt).localeCompare(String(b.dt)));
+  return out;}
+function cntGo(){
+  try{openModule('inv','hub');}catch(e){}
+  try{m8HubPick('hand');}catch(e){}
+  try{stOpen();}catch(e){}}
+/** The Purchaser's home and the top of SHELF: late rows to answer, cards below zero to count. */
+function cntHomeHTML(){
+  if(!roleAllows('stocktake'))return '';
+  const L=cntLate(), neg=activeProducts().filter(p=>onHand(p)<-1e-9); let h='';
+  if(L.length)h+='<div class="ckbox"><div class="ckh">⏳ '+esc(tr2('ARRIVED AFTER YOUR COUNT','SAMPAI SELEPAS KIRAAN ANDA'))+' · '+L.length+'</div>'+
+    '<div class="cks">'+esc(tr2('Store rows dated before your count reached this phone later. They do not change the shelf until you answer.','Rekod stor bertarikh sebelum kiraan anda sampai kemudian. Ia tidak mengubah stok sehingga anda jawab.'))+'</div>'+
+    '<div class="ckr"><span></span><button class="ckgo" id="cnt-go" onclick="cntGo()">'+esc(tr2('ANSWER ›','JAWAB ›'))+'</button></div></div>';
+  if(neg.length)h+='<div class="ckbox"><div class="ckh">⚠ '+esc(tr2('BELOW ZERO','BAWAH SIFAR'))+' · '+neg.length+'</div>'+
+    '<div class="cks">'+esc(tr2('Count these shelves. Your count becomes the fresh start.','Kira stok ini. Kiraan anda menjadi permulaan baru.'))+'</div>'+
+    '<div class="ckr"><span>'+esc(neg.slice(0,4).map(p=>p.name).join(', ')+(neg.length>4?' …':''))+'</span><button class="ckgo" onclick="cntGo()">'+esc(tr2('COUNT ›','KIRA ›'))+'</button></div></div>';
+  return h;}
+/** The top of the count page: the sync reminder (Q1b), the late rows (Q2b), the cards below zero (Q3a). */
+function renderStTop(){
+  const b=$('st-top'); if(!b)return;
+  let h='';
+  const ago=(typeof EV_LAST_PULL!=='undefined'&&EV_LAST_PULL)?Math.max(0,Math.round((Date.now()-EV_LAST_PULL)/60000)):-1;
+  if(ago<0||ago>15)h+='<div class="ckbox" id="st-syncnote"><div class="ckh">⇅ SYNC FIRST</div><div class="cks">'+
+      (ago<0?'This phone has not synced since the app opened.':('Last sync '+ago+' min ago ('+esc(String(EV_LAST_AT_S||'').slice(11,16))+').'))+
+      ' Sync before you count, so the crew\'s TANDA SIAP is in.</div><div class="ckr"><span></span><button class="ckgo" onclick="doSync()">⇧ SYNC NOW</button></div></div>';
+  else h+='<div class="cks" id="st-syncnote" style="color:#1b5e20;font-weight:700;margin:4px 0 8px">✓ Synced '+(ago?ago+' min ago':'just now')+'</div>';
+  const L=cntLate(); CNT_LAST=L;
+  L.forEach((x,i)=>{const p=x.p, u=x.unit, n=ppQty(Math.abs(x.q),u);
+    h+='<div class="ckbox" id="cnt-late-'+i+'"><div class="ckh">⏳ ARRIVED AFTER YOUR COUNT · '+esc(p?p.name:('#'+x.pid))+'</div>'+
+      '<div class="cks">'+esc(x.label)+'<br>Dated <b>'+esc(x.dt)+'</b> · '+(x.q<0?'takes off ':'adds ')+'<b>'+esc(n)+'</b>'+(x.lots.length?('<br>'+esc(x.lots.join(' · '))):'')+'</div>'+
+      '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px"><button class="ckgo" style="width:100%;white-space:normal;min-height:42px" onclick="cntAns('+i+',\'in\')">✓ ALREADY IN MY COUNT</button>'+
+      '<button class="ckgo" style="width:100%;white-space:normal;min-height:42px;background:#fff;color:#b3261e;border:1.5px solid #b3261e" onclick="cntAns('+i+',\'off\')">'+(x.q<0?'IT LEFT AFTER MY COUNT — TAKE IT OFF':'IT CAME AFTER MY COUNT — ADD IT')+'</button></div></div>';});
+  const neg=activeProducts().filter(p=>onHand(p)<-1e-9);
+  if(neg.length)h+='<div class="ckbox" id="st-neg"><div class="ckh">⚠ BELOW ZERO · COUNT THESE</div>'+
+    neg.map(p=>'<div class="ckr"><span>'+esc(p.name)+' <b style="color:#b3261e">−'+esc(ppQty(-onHand(p),p.unit))+'</b></span><button class="ckgo" onclick="ckCount('+(+p.id)+')">COUNT ›</button></div>').join('')+'</div>';
+  b.innerHTML=h;}
+async function cntAns(i,a){
+  const x=CNT_LAST[i]; if(!x)return; const c=CNT_SEEN[x.pid]; if(!c)return;
+  if(a==='off'){
+    const p=x.p||prodById(x.pid); if(!p)return;
+    const before=onHand(p), d=+(+x.q).toFixed(4);
+    if(!confirm((d<0?'Take ':'Add ')+ppQty(Math.abs(d),p.unit)+(d<0?' off ':' to ')+'the shelf of '+p.name+'?\n\n'+x.label+' · dated '+x.dt+
+      '\n\nShelf now '+nf(before)+' → '+nf(+(before+d).toFixed(4))+' '+p.unit))return;
+    await persistEvent({uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
+      counted:+(before+d).toFixed(4),before:before,delta:d,qty:Math.abs(d),unit:p.unit,cost:+(d*(p.cpu||0)).toFixed(2),
+      note:'After my count: '+x.label+' ('+x.dt+')',lateOf:x.uuids.join(','),
+      worker:CFG.worker,device:CFG.device,synced:false});}
+  c.ans=c.ans||{}; x.uuids.forEach(u=>{c.ans[u]=a;}); cntSave();
+  toast(a==='off'?'✓ Shelf changed':'✓ Kept your count');
+  refreshInventoryViews(); renderStTop();}
+
 // ---- single refresh entry point after any inventory write ----
 function refreshInventoryViews(){
   rebuildLedgers();
   if(typeof renderHub==='function')renderHub();   // tile badges follow live stock
   if(typeof renderProgCheck==='function')renderProgCheck();
   if(typeof renderProcure==='function')renderProcure();   // v3.18 — Module 6 buy queue
+  if(typeof ST_OPEN!=='undefined'&&ST_OPEN&&typeof renderStTop==='function')renderStTop();   // v3.111.0
   if($('stocklist')&&$('scr-stock'))renderStock();
   renderAlerts();
   if(SHOW_VALUES){renderInvCC();renderLedgerSummary();renderStRecent();}
@@ -6168,6 +6296,7 @@ function describeEvent(e){
   if(e.type==='TIE')         return '🎗️ '+e.n+' tied @ '+e.tree;
   if(e.type==='STOCK_OUT')   return '📦→ '+e.qty+' '+(e.unit||'')+' '+(e.pname||'')+(e.lot?(' · Lot '+e.lot):'');
   if(e.type==='STOCK_IN')    return '📦← '+e.qty+' '+(e.unit||'')+' '+(e.pname||'')+(e.ref?(' · '+e.ref):'');
+  if(e.type==='STOCK_ADJUST'&&isFreshCount(e))return '🧾 count '+nf(+e.counted||0)+' '+(e.unit||'')+' '+(e.pname||'');   // v3.111.0
   if(e.type==='STOCK_ADJUST')return (isOpening(e)?'🧾 opening count '+nf(+e.counted||0)+' '+(e.unit||'')+' '+(e.pname||''):'🧾 stock-take '+((e.delta||0)<0?'':'+')+e.delta+' '+(e.unit||'')+' '+(e.pname||''));   // v3.74.0
   if(e.type==='DISPATCH')    return '🚚 '+(e.invoice_no||'')+' · '+nf(e.total_kg)+' kg → '+(e.retailer_name||'');
   // v3.36.1 - the weighing and its answers, readable at a glance in the clean-up list
@@ -6314,7 +6443,7 @@ function renderSync(){
     if(e.type==='DROP') d=IC_DUR+' '+e.qty+'× '+(e.clone||'?')+' @ '+e.tree;
     else if(e.type==='STOCK_OUT') d='📦→ '+e.qty+' '+e.unit+' '+e.pname+(e.lot?(' · Lot '+e.lot):'')+(e.progSet?(' · '+e.progSet):'');
     else if(e.type==='STOCK_IN') d='📦← '+e.qty+' '+esc(e.unit||'')+' '+esc(e.pname||'')+(e.ref?(' · '+esc(e.ref)):'');
-    else if(e.type==='STOCK_ADJUST') d='🧾 stock-take '+((e.delta||0)<0?'':'+')+e.delta+' '+e.unit+' '+e.pname;
+    else if(e.type==='STOCK_ADJUST') d=isFreshCount(e)?('🧾 count '+nf(+e.counted||0)+' '+e.unit+' '+e.pname):('🧾 stock-take '+((e.delta||0)<0?'':'+')+e.delta+' '+e.unit+' '+e.pname);
     else if(e.type==='TASK_DONE'&&e.kind==='WATER') d='💧 '+(isMs()?'Siram':'Watering')+' · Lot '+esc(e.lot||'')+(e.count?(' · '+nf(e.count)+' L '+(isMs()?'sepokok':'per tree')):'');   // v3.78.0
     else if(e.type==='TASK_DONE'&&String(e.kind||'').indexOf('UNDO')===0) d='↩ '+esc(e.kindLabel||'report undone');   // v3.82.0
     else if(e.type==='TASK_DONE') d='🛠️ '+esc(e.kindLabel||e.kind||'task')+' · Lot '+esc(e.lot||'')+
@@ -8387,7 +8516,7 @@ function ppCounts(pid,dt){
      redraw only - asked row by row through openingOf() it would walk the whole log for
      every stock row of every done set */
   if(!PP_OPEN){PP_OPEN={};
-    (typeof EVENTS!=='undefined'?EVENTS:[]).forEach(e=>{ if(!e||!isOpening(e))return;
+    (typeof EVENTS!=='undefined'?EVENTS:[]).forEach(e=>{ if(!e||!isReset(e))return;   // v3.111.0 - a count too
       const c=PP_OPEN[e.pid]; if(!c||String(e.dt||'')>c)PP_OPEN[e.pid]=String(e.dt||'');});
     Promise.resolve().then(()=>{PP_OPEN=null;});}
   const cut=PP_OPEN[+pid];
@@ -12592,7 +12721,7 @@ function ckCount1(c,pid){
   const from=ckFrom(c); let r=null;
   EVENTS.forEach(e=>{ if(!e||e.type!=='STOCK_ADJUST'||+e.pid!==+pid||(typeof isOpening==='function'&&isOpening(e)))return;
     if(e.evUuid||e.corrId||e.adminEdit||e.adminVoid)return;
-    if(/^(Owner (void|edit) of|Rope re-stated)/.test(String(e.note||'')))return;   // re-review 1: the Sheet hands these back without their flags
+    if(/^(Owner (void|edit) of|Rope re-stated|After my count)/.test(String(e.note||'')))return;   // v3.111.0 - an answer to a late row is not a count   // re-review 1: the Sheet hands these back without their flags
     const dt=String(e.dt||''); if(dt<from)return;
     if(!r||dt<String(r.dt||''))r=e;});
   return r;}
@@ -12663,12 +12792,14 @@ function ckCount(pid){
     s.value=String(CK_PID); try{onStProd();}catch(e){} const c=$('st-count'); if(c){c.scrollIntoView({block:'center'});c.focus();}},120);}
 /** A count equal to the app posts nothing (as always) - except on a product an open store check asks for: then it posts
  *  a stock-take row of 0 ("counted, the same as the app"), so the check has its answer and the record is not touched. */
-async function ckSame(p,sys){
+async function ckSame(p,sys,prev){
   const L=ckList().filter(x=>x.s.left.indexOf(+p.id)>=0); if(!L.length)return false;
-  await persistEvent({uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
+  const n=(($('st-note')&&$('st-note').value.trim())||'');
+  const row={uuid:uuid(),type:'STOCK_ADJUST',dt:now(),pid:p.id,pname:p.name,ai:p.active_ingredient,
     counted:sys,before:sys,delta:0,qty:0,unit:p.unit,cost:0,ck:L[0].c.id,
-    note:(($('st-note')&&$('st-note').value.trim())||'')+(($('st-note')&&$('st-note').value.trim())?' · ':'')+'Store check: counted, the same as the app',
-    worker:CFG.worker,device:CFG.device,synced:false});
+    note:'COUNT · '+n+(n?' · ':'')+'Store check: counted, the same as the app',fresh:1,   // v3.111.0 - a fresh start too
+    worker:CFG.worker,device:CFG.device,synced:false};
+  await persistEvent(row); cntRemember(p,row,prev===undefined?null:prev);
   if($('st-note'))$('st-note').value=''; if($('st-count'))$('st-count').value='';
   return true;}
 
@@ -24367,7 +24498,7 @@ function storeWalk(){
   INVENTORY_RECON.forEach(p=>{pos[p.id]={q:+p.stock||0,v:(+p.stock||0)*(+p.cpu||0)};lpos[p.id]={q:pos[p.id].q,v:pos[p.id].v};});
   const rows=EVENTS.filter(e=>e&&(e.type==='STOCK_IN'||e.type==='STOCK_OUT'||e.type==='STOCK_ADJUST'))
     .slice().sort((a,b)=>{const c=String(a.dt).localeCompare(String(b.dt)); if(c)return c;
-      return (isOpening(a)?1:0)-(isOpening(b)?1:0);});   // a row at the count's own minute is before the count, as onHand() reads it
+      return (isReset(a)?1:0)-(isReset(b)?1:0);});   // v3.111.0 - a count too   // a row at the count's own minute is before the count, as onHand() reads it
   const cpuOf=pid=>+((prodById(pid)||{}).cpu||0);
   const avgOf=pid=>{const P=pos[pid]; return (P&&P.q>0)?(P.v/P.q):cpuOf(pid);};
   const cost={}, avgAt={}, snap={}, keys=[], hist={}; let mk='';
@@ -24385,7 +24516,7 @@ function storeWalk(){
      else {const dq=+e.delta||0;O.q+=dq;O.v+=(e.cost!=null?+e.cost:dq*la);}}
     if(cur)avgAt[e.uuid]=avg;
     const after=()=>{(hist[pid]||(hist[pid]=[])).push([String(e.dt||''),avgOf(pid)]);};
-    if(e.type==='STOCK_ADJUST'&&isOpening(e)){P.q=Math.max(0,+e.counted||0);P.v=+(P.q*avg).toFixed(4);after();return;}
+    if(e.type==='STOCK_ADJUST'&&isReset(e)){P.q=Math.max(0,+e.counted||0);P.v=+(P.q*avg).toFixed(4);after();return;}   // v3.111.0 - a count restarts the shelf too
     if(e.type==='STOCK_IN'){const q=+e.qty||0; P.q+=q; P.v+=(e.cost!=null?+e.cost:q*avg);}
     else if(e.type==='STOCK_OUT'){
       const q=+e.qty||0, v=cur?+(q*avg).toFixed(2):+(q*avg).toFixed(4);   // this season: to the sen, so every screen adds the same sen
@@ -24422,7 +24553,7 @@ function issueRm(pid,q,dt){
 function storeValueEnd(mk){
   const w=storeWalk(); if(w.valEnd[mk]!=null)return w.valEnd[mk];
   const open={};
-  for(const e of EVENTS){ if(!e||!isOpening(e)||String(e.dt||'').slice(0,7)>mk)continue;
+  for(const e of EVENTS){ if(!e||!isReset(e)||String(e.dt||'').slice(0,7)>mk)continue;   // v3.111.0
     const o=open[e.pid]; if(!o||String(e.dt||'')>String(o.dt||''))open[e.pid]=e;}
   const q={};
   INVENTORY_RECON.forEach(p=>{const o=open[p.id]; q[p.id]=o?(+o.counted||0):(+p.stock||0);});
@@ -24433,7 +24564,7 @@ function storeValueEnd(mk){
     const o=open[pid]; if(o&&(e===o||String(e.dt||'')<=String(o.dt||'')))continue;
     if(e.type==='STOCK_OUT')q[pid]-=(+e.qty||0);
     else if(e.type==='STOCK_IN')q[pid]+=(+e.qty||0);
-    else q[pid]+=isOpening(e)?0:(+e.delta||0);}
+    else q[pid]+=isReset(e)?0:(+e.delta||0);}
   let best=''; for(const k of w.keys){if(k<=mk)best=k;else break;}
   let v=0;
   INVENTORY_RECON.forEach(p=>{const qq=+(+q[p.id]).toFixed(4);

@@ -3815,7 +3815,8 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
     <p class="small hidden" id="m5-p13" style="margin-top:9px" data-t="m3_readynote">Looks past the phase running today at what the programme calls for next, grouped by <b>active ingredient</b> so one order can cover several brands. Order lead time is what this view exists to protect.</p>
   </div>
   <div class="card" id="stocktake" style="display:none">
-    <div class="sec">🧾 Inventory Audit / Stock-Take Adjustment <span class="m5-iq" onclick="m5Tog('m5-p11')">ⓘ</span></div>
+    <div class="sec">🧾 Store count <span class="m5-iq" onclick="m5Tog('m5-p11')">ⓘ</span></div>
+    <div id="st-top"></div><!-- v3.111.0 sync reminder · arrived after your count · below zero -->
     <label>Product counted</label>
     <!-- v3.23 MODULE 4 — mount for the ONE product picker. #st-search / #st-prod are
          written here by renderStOpts(); submitStockTake() still reads both by id. -->
@@ -3830,14 +3831,14 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
     <label>Reason / note</label>
     <input id="st-note" placeholder="e.g. spillage in store, damaged bag" autocomplete="off">
     <div class="pinerr" id="st-err"></div>
-    <button class="bigbtn" onclick="submitStockTake()">✓ POST STOCK-TAKE ADJUSTMENT</button>
+    <button class="bigbtn" id="st-save" onclick="submitStockTake()">✓ SAVE COUNT</button>
     <!-- v3.48.0 — the way back. This card is now a PAGE hung off SHELF, and the v3.37.3 reach
          lesson applies: a control you cannot reach is a control that does not exist. Without
          this the only exit from the form is the hardware back button. -->
     <button class="bigbtn ghost" id="st-back" onclick="stClose()" style="margin-top:8px" data-t="st_back">← BACK TO THE SHELF</button>
     <div style="height:8px"></div>
     <div id="st-recent"></div>
-    <p class="small hidden" id="m5-p11" style="margin-top:8px">Posting writes an adjustment entry into the permanent ledger — the original stock-in and stock-out records are never edited or deleted. The variance value flows straight into the summary ledger above.</p>
+    <p class="small hidden" id="m5-p11" style="margin-top:8px">Your count is a fresh start: from now the shelf = your count, plus only what comes in or goes out after it. A store row dated before your count that reaches this phone later does not move the shelf until you answer it. The original stock-in and stock-out records are never edited or deleted.</p>
   </div>
 
   <!-- v3.54.0 · THE MONTHLY STATEMENT. A PAGE off SHELF, on the proven csOpen/stOpen pattern.
@@ -3860,6 +3861,7 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
          the old row had that this one did not. renderStock() shows or hides each by role, so
          the crew reading this same list under their STOCK OUT form see none of them. -->
     <div id="oh-alert"></div>
+    <div id="st-latebar"></div><!-- v3.111.0 -->
     <div class="kpis" id="oh-kpis" style="display:none;margin-bottom:6px">
       <div class="kpi"><div class="v" id="i-val">RM 0</div><div class="l">Live stock valuation</div></div>
       <div class="kpi"><div class="v" id="i-low">0</div><div class="l">Below minimum</div></div>
@@ -4886,7 +4888,7 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
      it downloads the new index.html and then re-uses the OLD script from cache: the app
      boots, works, and reports the previous version. That shipped once (v3.33.0, 10 Aug)
      and cost a round of uploads. t_version.js now fails the build on it. -->
-<script src="database.js?v=3.110.0"></script>
-<script src="app.js?v=3.110.0"></script>
+<script src="database.js?v=3.111.0"></script>
+<script src="app.js?v=3.111.0"></script>
 </body>
 </html>
