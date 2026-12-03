@@ -1048,7 +1048,7 @@ tr.rv-cx td{opacity:.55;text-decoration:line-through}tr.rv-cx td .pa{text-decora
 /* v2.4 home hub — one big tile per module */
 .collapsebtn{width:100%;background:#fff;color:var(--green);border:2px dashed var(--green2);border-radius:11px;padding:9px;font-size:12px;font-weight:800;cursor:pointer;margin-top:6px;}
 .ttlwrap{display:flex;align-items:center;gap:7px;min-width:0;cursor:pointer;}
-.ttlwrap .bk{font-size:20px;font-weight:900;line-height:1;opacity:.9;}
+.ttlwrap .bk{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#fff;color:#1b5e20;font-size:22px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25);}   /* v3.114.0 - the arrow in a white circle */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .tile{background:#fff;border-radius:16px;padding:15px 10px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.07);cursor:pointer;user-select:none;border:2px solid transparent;min-height:112px;display:flex;flex-direction:column;justify-content:center;}
 .tile:active{border-color:var(--green2);transform:scale(.98);}
@@ -2915,7 +2915,9 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
 .pp-pill.red{background:#fdf1f1;color:#c62828}
 .pp-pill.mut{background:#e6e9e4;color:var(--muted)}
 .pp-pill.new{background:#e9f2f8;color:#1f5f8b}
-.pp-back{border:0;background:transparent;color:#1f5f8b !important;font-weight:800;padding:4px 0;font-size:14px}
+/* v3.114.0 - a back button that is easy to see and to press, and stays at the top of a long page */
+.pp-back{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;width:100%;min-height:50px;margin:0 0 10px;padding:0 14px;border:2px solid #2e7d32 !important;background:#fff !important;color:#1b5e20 !important;border-radius:14px;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;text-align:left;cursor:pointer;box-shadow:0 -14px 0 4px #fff,0 10px 0 4px #fff,0 2px 6px rgba(0,0,0,.10)}
+.pp-back:active{background:#e8f3e8 !important}
 .pp-ttl{font-size:18px;font-weight:800;margin:4px 0 0}
 .pp-g{color:var(--muted);font-size:12.5px;margin:0 0 6px}
 .pp-q{font-weight:800;font-size:14.5px;margin:14px 0 4px}
@@ -4918,7 +4920,7 @@ select.scsel{width:100%;font-size:14px;font-weight:800;padding:13px 8px;
      it downloads the new index.html and then re-uses the OLD script from cache: the app
      boots, works, and reports the previous version. That shipped once (v3.33.0, 10 Aug)
      and cost a round of uploads. t_version.js now fails the build on it. -->
-<script src="database.js?v=3.113.0"></script>
-<script src="app.js?v=3.113.0"></script>
+<script src="database.js?v=3.114.0"></script>
+<script src="app.js?v=3.114.0"></script>
 </body>
 </html>
